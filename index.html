@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f0f0f">
+<title>Plan Sport — Matthieu</title>
+<style>
+:root{
+  --bg:#0f0f0f;--card:#1a1a1a;--border:#2a2a2a;
+  --text:#e8e8e8;--muted:#888;--muted2:#444;
+  --velo:#3b82f6;--hyrox:#f97316;--nata:#06b6d4;--course:#22c55e;--repos:#6b7280;
+  --current:#fbbf24;--done:#22c55e;--accent:#7c3aed;
+  --z1:#94a3b8;--z2:#4ade80;--z3:#facc15;--z4:#fb923c;--z5:#f87171;
+  --nav-h:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;overflow:hidden}
+
+/* TABS */
+.tab{display:none;height:calc(100dvh - var(--nav-h) - env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tab.active{display:block}
+
+/* NAV */
+nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(15,15,15,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--muted);border:none;background:none;padding:6px 0}
+.ni.active{color:var(--current)}
+.ni svg{width:22px;height:22px}
+.ni span{font-size:10px;font-weight:500}
+
+/* SHARED */
+.ph{padding:16px 16px 10px;border-bottom:1px solid var(--border)}
+.ph h1{font-size:22px;font-weight:700}
+.ph p{font-size:13px;color:var(--muted);margin-top:2px}
+.pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block}
+.pv{background:rgba(59,130,246,.2);color:var(--velo)}
+.ph2{background:rgba(249,115,22,.2);color:var(--hyrox)}
+.pn{background:rgba(6,182,212,.2);color:var(--nata)}
+.pc{background:rgba(34,197,94,.2);color:var(--course)}
+.pr{background:rgba(107,114,128,.2);color:var(--repos)}
+.fc-tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(248,113,113,.15);color:#f87171;display:inline-block}
+.warn{font-size:12px;padding:6px 10px;border-radius:8px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.25);color:#fed7aa;margin-top:8px;display:block}
+.why{font-size:12px;color:#aaa;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:8px;border-left:2px solid var(--accent);margin-top:8px;line-height:1.6}
+.why strong{color:#c4b5fd}
+.rbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 16px 16px}
+.rbox h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px}
+.ri{font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px}
+.ri:last-child{border:none}
+.ri .rn{color:var(--current);font-weight:700;flex-shrink:0}
+
+/* ---- TODAY TAB ---- */
+.hero{margin:16px;border-radius:16px;padding:20px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #2a2a4a;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.hero:active{opacity:.85}
+.hero .lbl{font-size:11px;color:#8899cc;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.hero .stitle{font-size:21px;font-weight:700;margin-top:5px}
+.hero .smeta{font-size:14px;color:#aaa;margin-top:3px}
+.cibles{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.08);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip small{font-size:10px;color:var(--muted);display:block;margin-bottom:1px}
+.hero .why-box{margin-top:12px;padding:10px 12px;background:rgba(255,255,255,.05);border-radius:10px;border-left:3px solid var(--current);font-size:13px;color:#ccc;line-height:1.5}
+.hero-tap-hint{text-align:center;font-size:12px;color:#555;margin-top:12px}
+
+.wstrip{margin:0 16px 16px}
+.wstrip h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.days{display:flex;gap:8px}
+.dd{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dd .dlbl{font-size:11px;color:var(--muted)}
+.dd .dc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--border)}
+.dd.done .dc{background:rgba(34,197,94,.12);border-color:var(--done)}
+.dd.istoday .dc{background:rgba(251,191,36,.18);border-color:var(--current)}
+.dd.upcoming .dc{background:var(--card)}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 16px 16px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.kpi .v{font-size:18px;font-weight:700}
+.kpi .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ---- PLAN TAB ---- */
+/* View toggle */
+.vtoggle{display:flex;gap:0;margin:14px 16px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.vt{flex:1;padding:9px;font-size:13px;font-weight:600;background:none;color:var(--muted);border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vt.active{background:var(--card);color:var(--text)}
+
+/* Plan list */
+.psec{border-bottom:1px solid var(--border)}
+.psh{padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.psh .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.psh h2{font-size:15px;font-weight:700;flex:1}
+.psh .dates{font-size:12px;color:var(--muted)}
+.psh .chev{color:var(--muted);font-size:12px;transition:transform .2s}
+.psh.open .chev{transform:rotate(180deg)}
+.psb{display:none;padding:0 16px 8px}
+.psb.open{display:block}
+.wblk{margin-bottom:12px}
+.wlbl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.wlbl.cwk{color:var(--current)}
+.bdg{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px}
+.bnow{background:var(--current);color:#000}
+.bdch{background:#1d4ed8;color:#fff}
+.sr{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:7px;display:flex;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+.sr.done{opacity:.62;border-color:#1e3a1e}
+.sr.done::after{content:'✓';position:absolute;top:11px;right:12px;color:var(--done);font-weight:700;font-size:13px}
+.sr.tsess{border-color:var(--current)}
+.sday{font-size:13px;font-weight:700;min-width:36px;padding-top:1px;color:var(--muted)}
+.sday.td{color:var(--current)}
+.sbody{flex:1;min-width:0}
+.stitle2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.smeta2{font-size:13px;color:var(--muted);margin-top:2px}
+.sresult{font-size:12px;color:var(--done);margin-top:4px;font-weight:500}
+.sexp{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.sexp.open{display:block}
+.sdet{font-size:13px;color:#ccc;margin-bottom:4px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fchip{font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.07);color:#ccc;font-weight:500}
+
+/* ---- CALENDAR VIEW ---- */
+#plan-cal{padding:0 0 16px}
+.cal-month{padding:16px 16px 4px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-top:1px solid var(--border)}
+.cal-month:first-child{border-top:none}
+.cal-week{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--muted2)}
+.cal-week.cwk{background:rgba(251,191,36,.05)}
+.cal-week-lbl{min-width:60px;flex-shrink:0}
+.cal-week-lbl .wid{font-size:13px;font-weight:700;color:var(--text)}
+.cal-week-lbl .wdt{font-size:11px;color:var(--muted)}
+.cal-sessions{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.sess-dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:2px solid transparent;transition:transform .1s}
+.sess-dot:active{transform:scale(.92)}
+.sess-dot.done{opacity:.55}
+.sess-dot.istoday{border-color:var(--current);box-shadow:0 0 0 1px var(--current)}
+.sess-dot[data-t="velo"]{background:rgba(59,130,246,.15)}
+.sess-dot[data-t="hyrox"]{background:rgba(249,115,22,.15)}
+.sess-dot[data-t="nata"]{background:rgba(6,182,212,.15)}
+.sess-dot[data-t="course"]{background:rgba(34,197,94,.15)}
+.sess-dot[data-t="repos"]{background:rgba(107,114,128,.12)}
+.cal-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:auto;flex-shrink:0}
+
+/* ---- ZONES TAB ---- */
+.zsec{margin:16px}
+.ztitle{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px}
+.zrow{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zrh{display:flex;align-items:center;gap:12px}
+.zcol{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.zname{font-size:15px;font-weight:700;flex:1}
+.zrange{font-size:14px;font-weight:600}
+.zrb{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.zrb.open{display:block}
+.zfeel{font-size:13px;color:#ccc;margin-bottom:8px}
+.ztrain{font-size:12px;color:#aaa;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:8px;line-height:1.6}
+.zmetrics{display:flex;gap:8px;margin-top:10px}
+.zm{flex:1;background:rgba(255,255,255,.04);border-radius:8px;padding:8px;text-align:center}
+.zm .zv{font-size:14px;font-weight:700}
+.zm .zl{font-size:10px;color:var(--muted);margin-top:1px}
+
+/* ---- RACES TAB ---- */
+.race{margin:0 16px 10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;gap:14px}
+.race.priA{border-left:3px solid #e11d48}
+.rdate{min-width:44px;text-align:center;padding-top:2px}
+.rdate .rd{font-size:18px;font-weight:700;line-height:1.1}
+.rdate .rm{font-size:11px;color:var(--muted);text-transform:uppercase}
+.rbody{flex:1}
+.rname{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px}
+.rpA{background:rgba(225,29,72,.2);color:#fb7185}
+.rpB{background:rgba(249,115,22,.2);color:var(--hyrox)}
+.rpC{background:rgba(107,114,128,.2);color:var(--repos)}
+.rdesc{font-size:13px;color:var(--muted);margin-top:2px}
+.slbl{padding:12px 16px 4px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+
+/* ---- BOTTOM SHEET ---- */
+.sheet-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;pointer-events:none;opacity:0;transition:opacity .25s}
+.sheet-overlay.open{opacity:1;pointer-events:all}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet-panel{position:relative;width:100%;max-height:85dvh;background:#1c1c1e;border-radius:20px 20px 0 0;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.sheet-overlay.open .sheet-panel{transform:translateY(0)}
+.sheet-handle{width:36px;height:4px;background:#444;border-radius:2px;margin:12px auto 0}
+.sheet-inner{padding:20px}
+.sheet-type-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.sheet-title{font-size:22px;font-weight:700;line-height:1.2}
+.sheet-meta{font-size:14px;color:var(--muted);margin-top:5px}
+.sheet-result{font-size:13px;color:var(--done);font-weight:600;margin-top:8px;padding:8px 12px;background:rgba(34,197,94,.1);border-radius:8px}
+.sheet-warn{font-size:13px;color:#fed7aa;margin-top:8px;padding:8px 12px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);border-radius:8px}
+.sheet-section{margin-top:16px}
+.sheet-section-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px}
+.sheet-det{font-size:14px;color:#ddd;line-height:1.6}
+.sheet-why{font-size:13px;color:#aaa;padding:10px 12px;background:rgba(124,58,237,.08);border-radius:8px;border-left:2px solid var(--accent);line-height:1.6}
+.sheet-why strong{color:#c4b5fd}
+.sheet-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.sheet-chip{font-size:12px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.07);color:#ccc;font-weight:500}
+.sheet-close{margin-top:20px;width:100%;padding:14px;background:rgba(255,255,255,.07);border:none;color:var(--text);font-size:15px;font-weight:600;border-radius:12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ==================== TODAY ==================== -->
+<div id="tab-today" class="tab active">
+  <div class="ph">
+    <h1>Plan Sport · Matthieu</h1>
+    <p>Phase 2 · Base Hiver · S12 · FTP 214W · FCmax 192</p>
+  </div>
+  <div class="hero" id="hero" onclick="openTodayDetail()"></div>
+  <div class="wstrip">
+    <h3>Semaine 12 · 23–29 novembre</h3>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v" style="color:var(--velo)">214W</div><div class="l">FTP actuel</div></div>
+    <div class="kpi"><div class="v" style="color:var(--z4)">192</div><div class="l">FCmax bpm</div></div>
+    <div class="kpi"><div class="v" style="color:var(--current)">S12/30</div><div class="l">Semaine</div></div>
+  </div>
+  <div class="rbox">
+    <h3>Règles non négociables</h3>
+    <div class="ri"><span class="rn">1.</span>Semaine de décharge sacrée — même si on se sent bien</div>
+    <div class="ri"><span class="rn">2.</span>Nuits courtes → baisser l'intensité d'un cran automatiquement</div>
+    <div class="ri"><span class="rn">3.</span>Pas de grosses sorties vélo avant avril</div>
+    <div class="ri"><span class="rn">4.</span>Test FTP prévu fév 2027 — pas de Z4 avant ça</div>
+    <div class="ri"><span class="rn">5.</span>Hyrox non négociable cet hiver</div>
+  </div>
+</div>
+
+<!-- ==================== PLAN ==================== -->
+<div id="tab-plan" class="tab">
+  <div class="ph"><h1>Plan</h1><p>Oct 2026 → Avr 2027</p></div>
+
+  <div class="vtoggle">
+    <button class="vt active" onclick="setView('list',this)">📋 Liste</button>
+    <button class="vt" onclick="setView('cal',this)">📅 Vue mois</button>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="plan-list">
+    <!-- Phase 1 -->
+    <div class="psec">
+      <div class="psh" onclick="toggleSec(this)">
+        <div class="dot" style="background:#7c3aed"></div>
+        <h2>Phase 1 — Transition</h2>
+        <span class="dates">oct ✅</span><span class="chev">▾</span>
+      </div>
+      <div class="psb">
+        <div class="wblk">
+          <div class="wlbl">S7 · 18–24 oct ✅</div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Mar 20</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Récup Z1</div><div class="smeta2">45 min · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 125</span> Pure récup post-course.</div><div class="why"><strong>Pourquoi Z1 :</strong> après une course, le système nerveux a besoin de 48-72h sans stress.</div></div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 22</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Crawl Z2</div><div class="smeta2">30 min · ~1 000m</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S8 · 26–31 oct ✅</div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 26</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2</div><div class="smeta2">1h07 · 574 kcal</div><div class="sresult">Cadence 86,5 rpm — cible J1 ✓</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Mer 28</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT cadence</div><div class="smeta2">47 min · 455 kcal</div><div class="sresult">Best 20min 186W → FTP ~177W</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 31</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Route dehors</div><div class="smeta2">47 min · 20km · 223mD+</div><div class="sresult">Cadence 80,9 rpm · 22 PRs</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="psec">
+      <div class="psh open" onclick="toggleSec(this)">
+        <div class="dot" style="background:#1d4ed8"></div>
+        <h2>Phase 2 — Base Hiver</h2>
+        <span class="dates">Nov–Déc 2026</span><span class="chev">▾</span>
+      </div>
+      <div class="psb open">
+        <div class="wblk">
+          <div class="wlbl">S9 · 2–8 nov ✅</div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 2</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT Cadence</div><div class="smeta2">53 min · 497 kcal</div><div class="sresult">135W · FC 121/154 · 84 rpm</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 5</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT Z2 volume</div><div class="smeta2">50 min · 488 kcal</div><div class="sresult">Cadence 90,9 rpm ✓</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Ven 6</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> CDC run</div><div class="smeta2">29 min · 4,75 km</div><div class="sresult">6:05/km · 5 PRs</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Dim 8</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> TEST FTP ⚡</div><div class="smeta2">20 min · Technogym</div><div class="sresult">223W → FTP 214W ✓</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S10 · 9–15 nov ✅</div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 10</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 cadence 90 rpm</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span> · 128–160W · Cadence 90 rpm.</div><div class="why"><strong>Cadence 90 rpm :</strong> objectif technique de l'hiver. Pédalage fluide vs force brute (71-77 rpm en course 2026).</div></div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 13</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Retour ⚡</div><div class="smeta2">40–50 min · Light</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 15</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2 légère</div><div class="smeta2">25–30 min</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S11 · 16–22 nov ✅</div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 17</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 cadence</div><div class="smeta2">1h · HT</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Mer 19</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Entraînement</div><div class="smeta2">50 min</div></div></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 22</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> 30' continu 🎯</div><div class="smeta2">30 min · Dehors</div><div class="sresult">Objectif CDC atteint !</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl cwk">S12 · 23–29 nov <span class="bdg bnow">CETTE SEMAINE</span></div>
+          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 23</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Playful Blocks</div><div class="smeta2">45 min · Technogym</div><div class="sresult">161W · 89 rpm · FC 141/179</div><div class="sexp"><div class="sdet">Blocs d'intervals. Watts jusqu'à 280W (Z6).</div><span class="warn">⚠ Programme intervals, pas Z2. FC max 179. Choisir un programme Z2 fixe la prochaine fois.</span></div></div></div>
+          <div class="sr tsess" onclick="xp(this)"><div class="sday td">Mer 25</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Format complet light</div><div class="smeta2">35–40 min · Salle</div><div class="sexp"><div class="sdet">Ski erg · Rameur · Sled push · Burpees. 70-75%.</div><div class="why"><strong>Hyrox en base :</strong> maintient la charge entre les vélos (rôle du squash 2025). Prévient la perte de CTL sans fatiguer les jambes.</div><div class="fchips"><span class="fchip">Ski erg</span><span class="fchip">Rameur</span><span class="fchip">Sled push</span><span class="fchip">70-75%</span></div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam 28</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 dehors ou HT</div><div class="smeta2">1h–1h15</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span> · 128–160W · Cadence ≥ 85 rpm.</div><div class="why"><strong>Cadence prioritaire :</strong> 85+ rpm est l'objectif. Baisser les watts si besoin — cadence &gt; watts.</div><div class="fchips"><span class="fchip">FC max 144</span><span class="fchip">128–160W</span><span class="fchip">≥ 85 rpm</span></div></div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S13 · 30 nov–6 déc</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 reprise</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span></div><div class="why"><strong>Après décharge :</strong> les adaptations se consolident pendant le repos. Tu reprends plus fort.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace</div><div class="smeta2">50 min</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Crawl Z2</div><div class="smeta2">40 min · 1 200–1 500m</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S14 · 7–13 déc</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot intro</div><div class="smeta2">1h · 2×5min à ~195W</div><div class="sexp"><div class="why"><strong>Sweetspot (88–93% FTP) :</strong> meilleur ratio effort/bénéfice. Améliore le seuil sans la fatigue de vrais intervalles Z4.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> 4 rounds</div><div class="smeta2">50 min</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2</div><div class="smeta2">30–40 min</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S15 · 14–20 déc</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot 2×8min</div><div class="smeta2">1h15 · HT</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace 2–3 stations</div><div class="smeta2">50 min · Séance clé du mois</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2</div><div class="smeta2">30–40 min</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S16 · 21–27 déc <span class="bdg bdch">DÉCHARGE</span></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2 très léger</div><div class="smeta2">45 min</div><div class="sexp"><div class="why"><strong>Décharge :</strong> -40% volume. Les adaptations se consolident. Ne pas sauter même si on se sent bien.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Légère</div><div class="smeta2">30 min</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pr">REPOS</span></div><div class="smeta2">—</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S17 · 28–31 déc</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot</div><div class="smeta2">1h · 2×8min</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Standard</div><div class="smeta2">50 min</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="psec">
+      <div class="psh" onclick="toggleSec(this)">
+        <div class="dot" style="background:#065f46"></div>
+        <h2>Phase 4 — Transition Saison</h2>
+        <span class="dates">Janvier 2027</span><span class="chev">▾</span>
+      </div>
+      <div class="psb">
+        <div class="wblk">
+          <div class="wlbl">S18–20 · janv charge</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot 2×15min</div><div class="smeta2">1h · 88–93% FTP</div><div class="sexp"><div class="why"><strong>Pourquoi jan = sweetspot :</strong> la base Z2 de nov-déc permet d'encaisser le sweetspot sans excès de fatigue.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 récup</div><div class="smeta2">1h · Cadence 90 rpm</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace</div><div class="smeta2">45 min</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S21 · 26 janv <span class="bdg bdch">DÉCHARGE</span></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sem.</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2 · Hyrox light</div><div class="smeta2">Volume -40%</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S22 · 2–8 fév</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot 3×12min</div><div class="smeta2">1h · Dernière avant test FTP</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="psec">
+      <div class="psh" onclick="toggleSec(this)">
+        <div class="dot" style="background:#92400e"></div>
+        <h2>Phase 5 — Pré-Saison</h2>
+        <span class="dates">Fév–Mars 2027</span><span class="chev">▾</span>
+      </div>
+      <div class="psb">
+        <div class="wblk">
+          <div class="wlbl">S23 · 9 fév — TEST FTP ⚡</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> TEST FTP</div><div class="smeta2">20min effort max · Technogym</div><div class="sexp"><div class="why"><strong>Protocole :</strong> 15min échauff Z2 → 20min all-out régulier → 10min retour. Ne pas partir trop fort les 5 premières minutes.</div></div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S24–25 · seuil Z4</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z4 Seuil 3×10min</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC 164–179</span></div><div class="why"><strong>Z4 (seuil lactique) :</strong> repousse la zone rouge. Tu maintiens une puissance plus élevée plus longtemps en course.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot ou Z2</div><div class="smeta2">1h · Selon fatigue</div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Extérieur Z2/Z3</div><div class="smeta2">2h–2h30 · Dénivelé</div></div></div>
+        </div>
+        <div class="wblk">
+          <div class="wlbl">S28 · mars — Z4 + Relances</div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z4 + 4×30s Z5</div><div class="smeta2">1h15 · 260–280W relances</div><div class="sexp"><div class="why"><strong>Relances Z5 :</strong> simule les accélérations en course. Neuromusclement essentiel avant la saison.</div></div></div></div>
+          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sortie longue</div><div class="smeta2">2h30–3h · Dehors</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="height:16px"></div>
+  </div><!-- end plan-list -->
+
+  <!-- CALENDAR VIEW (hidden by default) -->
+  <div id="plan-cal" style="display:none"></div>
+
+</div><!-- end tab-plan -->
+
+<!-- ==================== ZONES ==================== -->
+<div id="tab-zones" class="tab">
+  <div class="ph"><h1>Zones</h1><p>FTP 214W · FCmax 192 bpm</p></div>
+  <div class="zsec">
+    <div class="ztitle">Fréquence cardiaque</div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z1)"></div><div class="zname">Z1 — Récupération</div><div class="zrange" style="color:var(--z1)">&lt;125 bpm</div></div><div class="zrb"><div class="zfeel">😌 Très facile. Conversation sans effort. Presque trop léger.</div><div class="ztrain"><strong>Entraîne :</strong> circulation, élimination des déchets.<br><strong>Quand :</strong> J+1 après course, décharge, échauffement.</div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z2)"></div><div class="zname">Z2 — Endurance ★</div><div class="zrange" style="color:var(--z2)">125–144</div></div><div class="zrb"><div class="zfeel">💬 Confortable. Phrases complètes possibles. Respiration plus profonde mais rythmée. Tu transpires.</div><div class="ztrain"><strong>Entraîne :</strong> mitochondries, oxydation des graisses, économie cardiaque. 80% de tes séances ici.<br><strong>Piège :</strong> la plupart roulent trop fort et restent en Z3 sans le savoir. Si tu montes à 150+, tu es sorti de zone.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z2)">128–161W</div><div class="zl">Puissance</div></div><div class="zm"><div class="zv" style="color:var(--z2)">85–90</div><div class="zl">Cadence rpm</div></div><div class="zm"><div class="zv" style="color:var(--z2)">≤ 144</div><div class="zl">FC max</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z3)"></div><div class="zname">Z3 — Tempo</div><div class="zrange" style="color:var(--z3)">145–163</div></div><div class="zrb"><div class="zfeel">🫁 Effort soutenu. Courtes phrases. Allure longue distance.</div><div class="ztrain"><strong>Entraîne :</strong> seuil de lactate.<br><strong>En phase de base :</strong> à éviter sauf en courtes touches (terrain vallonné).</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z3)">163–186W</div><div class="zl">Puissance</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z4)"></div><div class="zname">Z4 — Seuil</div><div class="zrange" style="color:var(--z4)">164–179</div></div><div class="zrb"><div class="zfeel">😤 Dur. Quelques mots seulement. Maintenable 20-40min. Effort CLM.</div><div class="ztrain"><strong>Entraîne :</strong> seuil lactique — repousse la zone rouge.<br><strong>⚠ Pas avant Phase 5.</strong> La base Z2 (nov-jan) est nécessaire.<br><strong>Sweetspot (88–93% FTP) :</strong> 188–199W. Intro en déc/jan.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z4)">188–203W</div><div class="zl">Z4</div></div><div class="zm"><div class="zv" style="color:var(--z4)">188–199W</div><div class="zl">Sweetspot</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z5)"></div><div class="zname">Z5 — VO2max</div><div class="zrange" style="color:var(--z5)">&gt;179</div></div><div class="zrb"><div class="zfeel">🔥 Très dur. Impossible de parler. Max 5-8min.</div><div class="ztrain"><strong>Entraîne :</strong> consommation max d'oxygène, fibres rapides.<br><strong>Usage :</strong> Phase 5 uniquement — relances 30s (260–280W).</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z5)">&gt;205W</div><div class="zl">Watts</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:#a78bfa"></div><div class="zname">Cadence 85–90 rpm</div><div class="zrange" style="color:#a78bfa">objectif hiver</div></div><div class="zrb"><div class="zfeel">🔄 Pédalage fluide. Si tu sens le genou "pousser", tu es trop en force.</div><div class="ztrain"><strong>Problème 2026 :</strong> 70-77 rpm en course → fibres rapides recrutées trop tôt → fatigue prématurée.<br><strong>Gain estimé :</strong> -15 à 20% de fatigue sur 3h de cols à 82-87 rpm.<br><strong>Règle :</strong> baisser les watts si besoin — cadence > watts.</div></div></div>
+  </div>
+  <div class="zsec">
+    <div class="ztitle">Watts de référence — FTP 214W</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z1);font-weight:600">Z1 Récup</td><td style="padding:10px 14px;color:var(--muted)">&lt;128W</td><td style="padding:10px 14px;color:var(--muted)">&lt;60%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z2);font-weight:600">Z2 Endurance</td><td style="padding:10px 14px">128–161W</td><td style="padding:10px 14px;color:var(--muted)">60–75%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z3);font-weight:600">Z3 Tempo</td><td style="padding:10px 14px">163–186W</td><td style="padding:10px 14px;color:var(--muted)">76–87%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:#fb923c;font-weight:600">Sweetspot</td><td style="padding:10px 14px">188–199W</td><td style="padding:10px 14px;color:var(--muted)">88–93%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z4);font-weight:600">Z4 Seuil</td><td style="padding:10px 14px">188–203W</td><td style="padding:10px 14px;color:var(--muted)">88–95%</td></tr>
+        <tr><td style="padding:10px 14px;color:var(--z5);font-weight:600">Z5 VO2max</td><td style="padding:10px 14px">&gt;205W</td><td style="padding:10px 14px;color:var(--muted)">&gt;96%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ==================== COURSES 2027 ==================== -->
+<div id="tab-courses" class="tab">
+  <div class="ph"><h1>Calendrier 2027</h1><p>BCF Bonneville · Mar → Oct</p></div>
+  <div class="slbl">Stratégie</div>
+  <div class="rbox" style="margin:0 16px 16px">
+    <div class="ri"><span class="rn">→</span>Mars–Juin = entraînement, pas objectifs de résultat</div>
+    <div class="ri"><span class="rn">→</span>Peak : Septembre–Octobre 🎯</div>
+    <div class="ri"><span class="rn">→</span>Ne pas répéter 2026 : fort dès mars → crash juillet</div>
+  </div>
+  <div class="slbl">Courses</div>
+  <div class="race"><div class="rdate"><div class="rd">5–14</div><div class="rm">mar</div></div><div class="rbody"><div class="rname">National BCF <span class="rp rpB">B</span></div><div class="rdesc">1ère course de la saison</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">27–28</div><div class="rm">mar</div></div><div class="rbody"><div class="rname">Primavera <span class="rp rpB">B</span></div><div class="rdesc">Classique peloton</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">17</div><div class="rm">avr</div></div><div class="rbody"><div class="rname">GP des Forains <span class="rp rpB">B</span></div><div class="rdesc">Classique</div></div></div>
+  <div class="race priA"><div class="rdate"><div class="rd">Avr</div><div class="rm">mai</div></div><div class="rbody"><div class="rname">🇮🇹 Italie <span class="rp rpA">A</span></div><div class="rdesc">Camp montagne type Bassano. Bloc clé.</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">22</div><div class="rm">mai</div></div><div class="rbody"><div class="rname">Chrono Bertinchamps <span class="rp rpB">B</span></div><div class="rdesc">CLM équipe</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">13</div><div class="rm">jun</div></div><div class="rbody"><div class="rname">BXL Tour <span class="rp rpB">B</span></div><div class="rdesc">Classique capitale</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">19</div><div class="rm">jun</div></div><div class="rbody"><div class="rname">Backyard BCF <span class="rp rpB">B</span></div><div class="rdesc">Loops 40km</div></div></div>
+  <div class="race"><div class="rdate"><div class="rd">31</div><div class="rm">jul</div></div><div class="rbody"><div class="rname">8h de Spa <span class="rp rpC">C</span></div><div class="rdesc">Relais équipe — relax</div></div></div>
+  <div class="race priA"><div class="rdate"><div class="rd">Août</div></div><div class="rbody"><div class="rname">🏔️ Vosges <span class="rp rpA">A</span></div><div class="rdesc">Camp montagne. Bloc préparation pic.</div></div></div>
+  <div class="race priA"><div class="rdate"><div class="rd">25</div><div class="rm">sep</div></div><div class="rbody"><div class="rname">🎯 Ronde van BCF <span class="rp rpA">A</span></div><div class="rdesc">Flandrienne — objectif principal</div></div></div>
+  <div class="race priA"><div class="rdate"><div class="rd">9–16</div><div class="rm">oct</div></div><div class="rbody"><div class="rname">🎯 Monument des Cochons <span class="rp rpA">A</span></div><div class="rdesc">Classique — tradition</div></div></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="ni active" onclick="showTab('today',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Aujourd'hui</span></button>
+  <button class="ni" onclick="showTab('plan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Plan</span></button>
+  <button class="ni" onclick="showTab('zones',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Zones</span></button>
+  <button class="ni" onclick="showTab('courses',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Courses</span></button>
+</nav>
+
+<!-- BOTTOM SHEET -->
+<div id="sheet" class="sheet-overlay" onclick="closeSheet(event)">
+  <div class="sheet-bg"></div>
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-inner" id="sheet-inner"></div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const typeCol = {velo:'var(--velo)',hyrox:'var(--hyrox)',nata:'var(--nata)',course:'var(--course)',repos:'var(--repos)'};
+const typeEmoji = {velo:'🚴',hyrox:'🏋️',nata:'🏊',course:'🏃',repos:'😴'};
+const typeLabel = {velo:'VÉLO',hyrox:'HYROX',nata:'NATATION',course:'COURSE',repos:'REPOS'};
+const typePillCls = {velo:'pv',hyrox:'ph2',nata:'pn',course:'pc',repos:'pr'};
+const monthLabels = {oct:'Octobre 2026',nov:'Novembre 2026',dec:'Décembre 2026',jan:'Janvier 2027',feb:'Février 2027',mar:'Mars 2027'};
+
+const W = [
+  {m:'oct',l:'S7',d:'18–24',done:true,s:[
+    {date:'2026-10-20',t:'velo',n:'Récup Z1',dur:'45 min · HT',done:true,result:'Pure récup post-course.',
+     det:'FC max 125. Tourner les jambes sans effort.',why:'Après une course, le système nerveux a besoin de 48-72h sans stress. Le sang circule sans créer de fatigue supplémentaire.',chips:[]},
+    {date:'2026-10-22',t:'nata',n:'Crawl Z2',dur:'30 min · ~1 000m',done:true,
+     det:'Crawl continu. FC ~140.',why:null,chips:[]}
+  ]},
+  {m:'oct',l:'S8',d:'26–31',done:true,s:[
+    {date:'2026-10-26',t:'velo',n:'Z1/Z2',dur:'1h07 · 574 kcal',done:true,result:'Cadence 86,5 rpm — cible J1',
+     det:'Premier HT de la phase hiver. Cadence 86,5 rpm atteinte dès J1.',why:null,chips:['86,5 rpm']},
+    {date:'2026-10-28',t:'velo',n:'HT cadence',dur:'47 min · 455 kcal',done:true,result:'Best 20min 186W → FTP ~177W',
+     det:'Best 20min 186W. Trop intense car sans cibles watts programmées.',
+     warn:'Sans cibles watts, effort naturellement monté en Z3-Z4. Toujours programmer les watts avant la séance.',
+     why:null,chips:[]},
+    {date:'2026-10-31',t:'velo',n:'Route dehors',dur:'47 min · 20km · 223mD+',done:true,result:'Cadence 80,9 rpm · 22 PRs',
+     det:'Sortie dehors. Cadence 80,9 rpm — à améliorer vers 85-90 rpm.',why:null,chips:['22 PRs']}
+  ]},
+  {m:'nov',l:'S9',d:'2–8',done:true,s:[
+    {date:'2026-11-02',t:'velo',n:'HT Cadence focus',dur:'53 min · 497 kcal',done:true,result:'135W · FC 121/154 · 84 rpm',
+     det:'135W · FC moy 121 / max 154 · Cadence 84 rpm.',why:null,chips:['135W','84 rpm']},
+    {date:'2026-11-05',t:'velo',n:'HT Z2 volume',dur:'50 min · 488 kcal',done:true,result:'Cadence 90,9 rpm',
+     det:'Cadence 90,9 rpm — objectif atteint.',why:null,chips:['90,9 rpm']},
+    {date:'2026-11-06',t:'course',n:'CDC run',dur:'29 min · 4,75 km',done:true,result:'6:05/km · 5 PRs',
+     det:'Allure 6:05/km · 5 PRs.',why:null,chips:[]},
+    {date:'2026-11-08',t:'velo',n:'TEST FTP ⚡',dur:'20 min · Technogym',done:true,result:'223W → FTP officiel 214W',
+     det:'Test FTP officiel. Moy 223W → FTP = 214W (×0.95).',
+     why:'Protocole : 15min échauff → 20min all-out régulier → retour 10min.',chips:['FTP = 214W']}
+  ]},
+  {m:'nov',l:'S10',d:'9–15',done:true,s:[
+    {date:'2026-11-10',t:'velo',n:'Z2 cadence 90 rpm',dur:'1h · HT',done:true,
+     det:'128–160W · FC max 144 · Cadence 90 rpm strict.',
+     why:'1ères cibles FTP 214W. Cadence 90 rpm = objectif technique hiver. Pédalage fluide vs force brute (71-77 rpm en course 2026).',
+     chips:['128–160W','FC max 144','90 rpm']},
+    {date:'2026-11-13',t:'hyrox',n:'Hyrox retour ⚡',dur:'40–50 min · Light',done:true,
+     det:'1ère séance Hyrox depuis reprise. Ski erg + rameur + farmer carry. Pas de sled lourd.',
+     why:'Hyrox maintient la CTL entre les vélos (rôle du squash 2025). Prévient la perte de charge sans fatiguer les jambes.',
+     chips:['Ski erg','Rameur','Farmer carry','Light']},
+    {date:'2026-11-15',t:'course',n:'Course Z2 légère',dur:'25–30 min',done:true,
+     det:'FC max 144. Allure libre.',why:null,chips:['FC max 144']}
+  ]},
+  {m:'nov',l:'S11',d:'16–22',done:true,s:[
+    {date:'2026-11-17',t:'velo',n:'Z2 cadence',dur:'1h · HT',done:true,
+     det:'128–160W · FC max 144 · Cadence 90 rpm.',why:null,chips:['128–160W','FC max 144','90 rpm']},
+    {date:'2026-11-19',t:'hyrox',n:'Hyrox entraînement',dur:'50 min',done:true,
+     det:'Montée en charge vs S10.',why:null,chips:[]},
+    {date:'2026-11-22',t:'course',n:"30' continu 🎯",dur:'30 min · Dehors',done:true,result:"Objectif CDC 30' atteint !",
+     det:"Course continue 30 min. Objectif CDC atteint !",why:null,chips:[]}
+  ]},
+  {m:'nov',l:'S12',d:'23–29',current:true,s:[
+    {date:'2026-11-23',t:'velo',n:'Playful Blocks',dur:'45 min · Technogym',done:true,result:'161W · 89 rpm · FC 141/179',
+     det:'Programme Playful Blocks = blocs d\'intervals. Watts jusqu\'à 280W (Z6). FC max 179.',
+     warn:'Programme intervals, pas Z2. FC max 179 atteinte. Choisir un programme Z2 fixe (ex: "Free Ride") la prochaine fois.',
+     why:null,chips:['161W moy','89 rpm','280W peak']},
+    {date:'2026-11-25',t:'hyrox',n:'Format complet light',dur:'35–40 min · Salle',done:false,
+     det:'Ski erg · Rameur · Sled push · Burpees. Allure 70-75%. Pas de sled lourd.',
+     why:'Maintient la CTL entre les vélos sans fatiguer les jambes. Rôle du squash 2025 : densité = ce qui fait monter la CTL, pas les sorties monstres.',
+     chips:['Ski erg','Rameur','Sled push','Burpees','70-75% effort']},
+    {date:'2026-11-28',t:'velo',n:'Z2 dehors ou HT',dur:'1h–1h15',done:false,
+     det:'FC max 144 · 128–160W · Cadence ≥ 85 rpm.',
+     why:'Z2 strict. Cadence prioritaire : tu étais à 71-77 rpm en course → recrutement fibres rapides trop tôt → fatigue prématurée sur longues montées. Baisser les watts si besoin — cadence > watts.',
+     chips:['FC max 144','128–160W','≥ 85 rpm']}
+  ]},
+  {m:'dec',l:'S13',d:'30/11–6',s:[
+    {date:'2026-11-30',t:'velo',n:'Z2 reprise',dur:'1h · HT',done:false,
+     det:'FC max 144. Reprise après décharge.',
+     why:'Les adaptations se consolident pendant le repos. Tu reprends plus fort qu\'avant la décharge.',chips:['FC max 144','128–160W']},
+    {date:'2026-12-03',t:'hyrox',n:'Hyrox race-pace',dur:'50 min',done:false,
+     det:'Race-pace sur ski erg et rameur.',why:null,chips:[]},
+    {date:'2026-12-05',t:'nata',n:'Crawl Z2',dur:'40 min · 1 200–1 500m',done:false,
+     det:'Crawl continu Z2.',why:null,chips:['FC ~140']}
+  ]},
+  {m:'dec',l:'S14',d:'7–13',s:[
+    {date:'2026-12-07',t:'velo',n:'Z2 + Sweetspot intro',dur:'1h · 2×5min à ~195W',done:false,
+     det:'FC max 172 · 2×5min sweetspot (~195W) au milieu du Z2.',
+     why:'Sweetspot (88–93% FTP) = meilleur ratio effort/bénéfice. Améliore le seuil sans la fatigue de vrais intervalles Z4. Introduction progressive en déc.',
+     chips:['FC max 172','2×5min à 195W']},
+    {date:'2026-12-10',t:'hyrox',n:'Hyrox 4 rounds',dur:'50 min',done:false,
+     det:'Progresser vs S13.',why:null,chips:[]},
+    {date:'2026-12-12',t:'course',n:'Course Z2',dur:'30–40 min',done:false,
+     det:'FC max 144.',why:null,chips:['FC max 144']}
+  ]},
+  {m:'dec',l:'S15',d:'14–20',s:[
+    {date:'2026-12-14',t:'velo',n:'Z2 + Sweetspot 2×8min',dur:'1h15 · HT',done:false,
+     det:'FC max 172 · 2×8min sweetspot (~195W).',why:null,chips:['FC max 172','2×8min à 195W']},
+    {date:'2026-12-17',t:'hyrox',n:'Hyrox race-pace 2–3 stations',dur:'50 min · Séance clé du mois',done:false,
+     det:'Séance la plus intense du mois. Race-pace sur 2–3 stations.',why:null,chips:[]},
+    {date:'2026-12-19',t:'course',n:'Course Z2',dur:'30–40 min',done:false,
+     det:'FC max 144. Progresser en distance.',why:null,chips:['FC max 144']}
+  ]},
+  {m:'dec',l:'S16',d:'21–27',discharge:true,s:[
+    {date:'2026-12-21',t:'velo',n:'Z1/Z2 très léger',dur:'45 min · HT',done:false,
+     det:'FC max 130. Maintenir le mouvement, pas l\'intensité.',
+     why:'Semaine de décharge : -40% volume. Les adaptations des 3 semaines précédentes se consolident ici. Ne pas sauter même si on se sent bien.',
+     chips:['FC max 130']},
+    {date:'2026-12-24',t:'nata',n:'Nata légère',dur:'30 min',done:false,
+     det:'Crawl détendu.',why:null,chips:[]},
+    {date:'2026-12-26',t:'repos',n:'Repos complet',dur:'—',done:false,
+     det:'Repos total.',why:null,chips:[]}
+  ]},
+  {m:'dec',l:'S17',d:'28–31',s:[
+    {date:'2026-12-28',t:'velo',n:'Z2 + Sweetspot',dur:'1h · 2×8min',done:false,
+     det:'FC max 172.',why:null,chips:['FC max 172']},
+    {date:'2026-12-31',t:'hyrox',n:'Hyrox standard',dur:'50 min',done:false,
+     det:'Standard.',why:null,chips:[]}
+  ]},
+  {m:'jan',l:'S18',d:'5–11',s:[
+    {date:'2027-01-05',t:'velo',n:'Sweetspot 2×15min',dur:'1h · HT',done:false,
+     det:'FC max 172 · 88–93% FTP (~188–199W).',
+     why:'La base Z2 de nov-déc permet d\'encaisser le sweetspot sans excès de fatigue. Transition progressive vers les intensités de pré-saison.',
+     chips:['FC max 172','2×15min à 192W']},
+    {date:'2027-01-08',t:'velo',n:'Z2 récup cadence',dur:'1h · HT',done:false,
+     det:'FC max 144 · Cadence 90 rpm.',why:null,chips:['FC max 144','90 rpm']},
+    {date:'2027-01-10',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,
+     det:'Race-pace progressif.',why:null,chips:[]}
+  ]},
+  {m:'jan',l:'S19',d:'12–18',s:[
+    {date:'2027-01-12',t:'velo',n:'Sweetspot 2×15min',dur:'1h · HT',done:false,det:'FC max 172.',why:null,chips:['FC max 172']},
+    {date:'2027-01-15',t:'velo',n:'Z2 récup',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
+    {date:'2027-01-17',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]}
+  ]},
+  {m:'jan',l:'S20',d:'19–25',s:[
+    {date:'2027-01-19',t:'velo',n:'Sweetspot 3×12min',dur:'1h15 · HT',done:false,det:'FC max 172 · 3×12min.',why:null,chips:['FC max 172','3×12min à 192W']},
+    {date:'2027-01-22',t:'velo',n:'Z2 récup',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
+    {date:'2027-01-24',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]}
+  ]},
+  {m:'jan',l:'S21',d:'26 jan',discharge:true,s:[
+    {date:'2027-01-26',t:'velo',n:'Z1/Z2 léger',dur:'45 min',done:false,
+     det:'Volume -40%.',why:'Décharge : consolidation des adaptations de la phase.',chips:['FC max 130']},
+    {date:'2027-01-29',t:'velo',n:'Z2 léger',dur:'45 min',done:false,det:'FC max 144.',why:null,chips:[]},
+    {date:'2027-01-31',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite.',why:null,chips:[]}
+  ]},
+  {m:'feb',l:'S22',d:'2–8',s:[
+    {date:'2027-02-02',t:'velo',n:'Sweetspot 3×12min',dur:'1h · Dernière avant test',done:false,det:'FC max 172.',why:null,chips:['FC max 172']},
+    {date:'2027-02-05',t:'velo',n:'Z2',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
+    {date:'2027-02-07',t:'hyrox',n:'Hyrox',dur:'45 min',done:false,det:'Standard.',why:null,chips:[]}
+  ]},
+  {m:'feb',l:'S23',d:'9–15',special:'TEST FTP ⚡',s:[
+    {date:'2027-02-09',t:'velo',n:'TEST FTP officiel',dur:'20min effort max',done:false,
+     det:'Moyenne × 0.95 = nouveau FTP. Recalibrer toutes les zones.',
+     why:'Protocole : 15min échauff Z2 → 20min all-out régulier → 10min retour. Ne pas partir trop fort les 5 premières minutes.',
+     chips:['15min échauff','20min all-out','×0.95 = FTP']},
+    {date:'2027-02-12',t:'velo',n:'Z2 récup post-test',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
+    {date:'2027-02-14',t:'velo',n:'Extérieur Z2',dur:'2h · Dehors',done:false,det:'FC max 144.',why:null,chips:['FC max 144']}
+  ]},
+  {m:'feb',l:'S24',d:'16–22',s:[
+    {date:'2027-02-16',t:'velo',n:'Z4 Seuil 3×10min',dur:'1h · HT',done:false,
+     det:'FC 164–179 · 15min échauff / 3×10min Z4 / retour Z2.',
+     why:'Z4 (seuil lactique) : repousse la zone rouge. Tu maintiens une puissance plus élevée plus longtemps en course.',
+     chips:['FC 164–179','3×10min Z4','4min récup']},
+    {date:'2027-02-19',t:'velo',n:'Sweetspot ou Z2',dur:'1h · Selon fatigue',done:false,det:'Sweetspot si bon, Z2 si fatigué.',why:null,chips:[]},
+    {date:'2027-02-21',t:'velo',n:'Extérieur Z2/Z3',dur:'2h · Dénivelé',done:false,det:'Chercher du dénivelé.',why:null,chips:[]}
+  ]},
+  {m:'mar',l:'S25',d:'23 fév–1',s:[
+    {date:'2027-02-23',t:'velo',n:'Z4 Seuil 3×10min',dur:'1h · HT',done:false,det:'FC 164–179.',why:null,chips:['FC 164–179']},
+    {date:'2027-02-26',t:'velo',n:'Sweetspot',dur:'1h',done:false,det:'Sweetspot.',why:null,chips:[]},
+    {date:'2027-02-28',t:'velo',n:'Extérieur',dur:'2h–2h30',done:false,det:'Z2/Z3 avec dénivelé.',why:null,chips:[]}
+  ]},
+  {m:'mar',l:'S27',d:'9–15',discharge:true,s:[
+    {date:'2027-03-09',t:'velo',n:'Z2 léger',dur:'45 min · HT',done:false,
+     det:'Très léger.',why:'Décharge pré-saison : arriver frais aux premières courses.',chips:['FC max 144']},
+    {date:'2027-03-12',t:'velo',n:'Z2 léger',dur:'45 min · HT',done:false,det:'Léger.',why:null,chips:[]},
+    {date:'2027-03-14',t:'velo',n:'Extérieur Z2',dur:'1h30 · Dehors',done:false,det:'FC max 144 · Z2 strict.',why:null,chips:['FC max 144']}
+  ]},
+  {m:'mar',l:'S28',d:'16–22',s:[
+    {date:'2027-03-16',t:'velo',n:'Z4 + 4×30s Z5',dur:'1h15 · HT',done:false,
+     det:'FC 164–179 · Relances 260–280W.',
+     why:'Relances Z5 : simule les accélérations en course. Neuromusclement essentiel avant la saison.',
+     chips:['FC 164–179','Z4 seuil','4×30s à 270W']},
+    {date:'2027-03-19',t:'velo',n:'Seuil ou sweetspot',dur:'1h · HT',done:false,det:'Selon fatigue.',why:null,chips:[]},
+    {date:'2027-03-21',t:'velo',n:'Sortie longue',dur:'2h30–3h · Dénivelé',done:false,det:'Z2/Z3/Z4. 1ère vraie sortie longue.',why:null,chips:[]}
+  ]},
+  {m:'mar',l:'S30',d:'30–5 avr',s:[
+    {date:'2027-03-30',t:'velo',n:'Z4 + relances',dur:'1h15 · Dernière qualité',done:false,det:'Dernière séance qualité avant la saison.',why:null,chips:[]},
+    {date:'2027-04-02',t:'velo',n:'Seuil',dur:'1h · HT',done:false,det:'Seuil.',why:null,chips:[]},
+    {date:'2027-04-04',t:'velo',n:'Sortie référence',dur:'3h · Dehors',done:false,det:'Z2/Z3/Z4. Sortie de référence avant avril.',why:null,chips:[]}
+  ]}
+];
+
+const todayStr = new Date().toISOString().slice(0,10);
+
+// ==================== SHEET ====================
+function openSheet(s) {
+  const col = typeCol[s.t]||'#888';
+  const em = typeEmoji[s.t]||'•';
+  const lbl = typeLabel[s.t]||s.t;
+  const pillCls = typePillCls[s.t]||'pr';
+  let html = `<div class="sheet-type-pill" style="background:rgba(0,0,0,.3);border:1px solid ${col}20;color:${col}"><span>${em}</span> ${lbl}</div>
+  <div class="sheet-title">${s.n}</div>
+  <div class="sheet-meta">${s.date.slice(8)+'/'+(s.date.slice(5,7))} · ${s.dur}</div>`;
+  if(s.result) html+=`<div class="sheet-result">✓ ${s.result}</div>`;
+  if(s.warn) html+=`<div class="sheet-warn">⚠ ${s.warn}</div>`;
+  if(s.det){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Séance</div><div class="sheet-det">${s.det}</div>`;
+    if(s.chips&&s.chips.length){html+=`<div class="sheet-chips">${s.chips.map(c=>`<span class="sheet-chip">${c}</span>`).join('')}</div>`;}
+    html+=`</div>`;}
+  if(s.why){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Pourquoi</div><div class="sheet-why">${s.why}</div></div>`;}
+  html+=`<button class="sheet-close" onclick="closeSheet()">Fermer</button>`;
+  document.getElementById('sheet-inner').innerHTML=html;
+  document.getElementById('sheet').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeSheet(e){
+  if(e&&e.target!==document.getElementById('sheet')&&e.target!==document.querySelector('.sheet-bg'))return;
+  document.getElementById('sheet').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ==================== TODAY TAB ====================
+const todaySessions = W.find(w=>w.current)?.s||[];
+
+function openTodayDetail(){
+  const s = todaySessions.find(s=>s.date===todayStr&&!s.done)||todaySessions.find(s=>!s.done)||todaySessions[todaySessions.length-1];
+  if(s) openSheet(s);
+}
+
+function buildToday(){
+  const s = todaySessions.find(x=>x.date===todayStr&&!x.done)||todaySessions.find(x=>!x.done)||todaySessions[todaySessions.length-1];
+  const isToday = s&&s.date===todayStr;
+  const isDone = !todaySessions.some(x=>!x.done);
+  const col = typeCol[s.t]||'#888';
+  const em = typeEmoji[s.t]||'•';
+  const lbl = isToday?'⚡ SÉANCE DU JOUR': isDone?'✓ SEMAINE TERMINÉE':'📅 PROCHAINE SÉANCE';
+  let html=`<div class="lbl">${lbl}</div><div class="stitle" style="color:${col}">${em} ${s.n}</div><div class="smeta">${s.date.slice(8)+'.'+s.date.slice(5,7)} · ${s.dur}</div>`;
+  if(s.chips&&s.chips.length){html+=`<div class="cibles">${s.chips.slice(0,3).map(c=>`<div class="chip"><small>cible</small>${c}</div>`).join('')}</div>`;}
+  if(s.done&&s.result){html+=`<div class="why-box" style="border-left-color:var(--done);color:var(--done)">✓ ${s.result}</div>`;}
+  else if(s.why){html+=`<div class="why-box">${s.why.length>120?s.why.slice(0,120)+'…':s.why}</div>`;}
+  html+=`<div class="hero-tap-hint">Appuyer pour le détail →</div>`;
+  document.getElementById('hero').innerHTML=html;
+  // Week strip
+  let strip='';
+  todaySessions.forEach(x=>{
+    const cls=x.done?'done':x.date===todayStr?'istoday':'upcoming';
+    strip+=`<div class="dd ${cls}"><div class="dlbl">${x.date.slice(8)}</div><div class="dc">${x.done?'✓':typeEmoji[x.t]||'•'}</div></div>`;
+  });
+  document.getElementById('days').innerHTML=strip;
+}
+
+// ==================== CALENDAR VIEW ====================
+function renderCalendar(){
+  const cal = document.getElementById('plan-cal');
+  if(cal.dataset.built) return;
+  cal.dataset.built='1';
+  let html='';
+  let curMonth='';
+  W.forEach(week=>{
+    if(week.m!==curMonth){
+      curMonth=week.m;
+      html+=`<div class="cal-month">${monthLabels[curMonth]||curMonth}</div>`;
+    }
+    const isCurr=!!week.current;
+    const isDone=!!week.done;
+    const isDisch=!!week.discharge;
+    const spec=week.special||'';
+    html+=`<div class="cal-week${isCurr?' cwk':''}">
+      <div class="cal-week-lbl"><div class="wid">${week.l}</div><div class="wdt">${week.d}</div></div>
+      <div class="cal-sessions">`;
+    week.s.forEach((sess,i)=>{
+      const isT=sess.date===todayStr;
+      const isDo=!!sess.done;
+      const sessJson=JSON.stringify(sess).replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+      html+=`<div class="sess-dot${isDo?' done':''}${isT?' istoday':''}" data-t="${sess.t}" title="${sess.n}" onclick='openSheet(${JSON.stringify(sess)})'>${typeEmoji[sess.t]||'•'}</div>`;
+    });
+    html+='</div>';
+    if(isCurr) html+=`<span class="cal-badge" style="background:var(--current);color:#000">●</span>`;
+    else if(isDone) html+=`<span class="cal-badge" style="background:rgba(34,197,94,.2);color:var(--done)">✓</span>`;
+    else if(isDisch) html+=`<span class="cal-badge" style="background:#1d4ed8;color:#fff">-40%</span>`;
+    else if(spec) html+=`<span class="cal-badge" style="background:rgba(251,191,36,.2);color:var(--current)">⚡</span>`;
+    html+='</div>';
+  });
+  cal.innerHTML=html;
+}
+
+// ==================== INTERACTIONS ====================
+function showTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleSec(hdr){
+  hdr.classList.toggle('open');
+  hdr.nextElementSibling.classList.toggle('open');
+}
+
+function xp(row){
+  const e=row.querySelector('.sexp');
+  if(e)e.classList.toggle('open');
+}
+
+function toggleZ(row){
+  row.querySelector('.zrb').classList.toggle('open');
+}
+
+function setView(v,btn){
+  document.querySelectorAll('.vt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('plan-list').style.display=v==='list'?'':'none';
+  document.getElementById('plan-cal').style.display=v==='cal'?'':'none';
+  if(v==='cal') renderCalendar();
+}
+
+buildToday();
+</script>
+</body>
+</html>
