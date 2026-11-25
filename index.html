@@ -188,7 +188,9 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
 .sheet-why strong{color:#c4b5fd}
 .sheet-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .sheet-chip{font-size:12px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.07);color:#ccc;font-weight:500}
-.sheet-close{margin-top:20px;width:100%;padding:14px;background:rgba(255,255,255,.07);border:none;color:var(--text);font-size:15px;font-weight:600;border-radius:12px;cursor:pointer}
+.sheet-done{margin-top:16px;width:100%;padding:14px;border:none;font-size:15px;font-weight:600;border-radius:12px;cursor:pointer;background:rgba(34,197,94,.15);color:var(--done)}
+.sheet-done.is-done{background:rgba(107,114,128,.12);color:var(--muted);font-size:13px;padding:10px}
+.sheet-close{margin-top:10px;width:100%;padding:14px;background:rgba(255,255,255,.07);border:none;color:var(--text);font-size:15px;font-weight:600;border-radius:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -228,147 +230,9 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
     <button class="vt" onclick="setView('cal',this)">📅 Vue mois</button>
   </div>
 
-  <!-- LIST VIEW -->
-  <div id="plan-list">
-    <!-- Phase 1 -->
-    <div class="psec">
-      <div class="psh" onclick="toggleSec(this)">
-        <div class="dot" style="background:#7c3aed"></div>
-        <h2>Phase 1 — Transition</h2>
-        <span class="dates">oct ✅</span><span class="chev">▾</span>
-      </div>
-      <div class="psb">
-        <div class="wblk">
-          <div class="wlbl">S7 · 18–24 oct ✅</div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Mar 20</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Récup Z1</div><div class="smeta2">45 min · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 125</span> Pure récup post-course.</div><div class="why"><strong>Pourquoi Z1 :</strong> après une course, le système nerveux a besoin de 48-72h sans stress.</div></div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 22</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Crawl Z2</div><div class="smeta2">30 min · ~1 000m</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S8 · 26–31 oct ✅</div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 26</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2</div><div class="smeta2">1h07 · 574 kcal</div><div class="sresult">Cadence 86,5 rpm — cible J1 ✓</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Mer 28</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT cadence</div><div class="smeta2">47 min · 455 kcal</div><div class="sresult">Best 20min 186W → FTP ~177W</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 31</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Route dehors</div><div class="smeta2">47 min · 20km · 223mD+</div><div class="sresult">Cadence 80,9 rpm · 22 PRs</div></div></div>
-        </div>
-      </div>
-    </div>
+  <!-- LIST VIEW (built by renderList()) -->
+  <div id="plan-list"></div>
 
-    <!-- Phase 2 -->
-    <div class="psec">
-      <div class="psh open" onclick="toggleSec(this)">
-        <div class="dot" style="background:#1d4ed8"></div>
-        <h2>Phase 2 — Base Hiver</h2>
-        <span class="dates">Nov–Déc 2026</span><span class="chev">▾</span>
-      </div>
-      <div class="psb open">
-        <div class="wblk">
-          <div class="wlbl">S9 · 2–8 nov ✅</div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 2</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT Cadence</div><div class="smeta2">53 min · 497 kcal</div><div class="sresult">135W · FC 121/154 · 84 rpm</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 5</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> HT Z2 volume</div><div class="smeta2">50 min · 488 kcal</div><div class="sresult">Cadence 90,9 rpm ✓</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Ven 6</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> CDC run</div><div class="smeta2">29 min · 4,75 km</div><div class="sresult">6:05/km · 5 PRs</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Dim 8</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> TEST FTP ⚡</div><div class="smeta2">20 min · Technogym</div><div class="sresult">223W → FTP 214W ✓</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S10 · 9–15 nov ✅</div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 10</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 cadence 90 rpm</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span> · 128–160W · Cadence 90 rpm.</div><div class="why"><strong>Cadence 90 rpm :</strong> objectif technique de l'hiver. Pédalage fluide vs force brute (71-77 rpm en course 2026).</div></div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Jeu 13</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Retour ⚡</div><div class="smeta2">40–50 min · Light</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 15</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2 légère</div><div class="smeta2">25–30 min</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S11 · 16–22 nov ✅</div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 17</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 cadence</div><div class="smeta2">1h · HT</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Mer 19</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Entraînement</div><div class="smeta2">50 min</div></div></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Sam 22</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> 30' continu 🎯</div><div class="smeta2">30 min · Dehors</div><div class="sresult">Objectif CDC atteint !</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl cwk">S12 · 23–29 nov <span class="bdg bnow">CETTE SEMAINE</span></div>
-          <div class="sr done" onclick="xp(this)"><div class="sday">Lun 23</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Playful Blocks</div><div class="smeta2">45 min · Technogym</div><div class="sresult">161W · 89 rpm · FC 141/179</div><div class="sexp"><div class="sdet">Blocs d'intervals. Watts jusqu'à 280W (Z6).</div><span class="warn">⚠ Programme intervals, pas Z2. FC max 179. Choisir un programme Z2 fixe la prochaine fois.</span></div></div></div>
-          <div class="sr tsess" onclick="xp(this)"><div class="sday td">Mer 25</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Format complet light</div><div class="smeta2">35–40 min · Salle</div><div class="sexp"><div class="sdet">Ski erg · Rameur · Sled push · Burpees. 70-75%.</div><div class="why"><strong>Hyrox en base :</strong> maintient la charge entre les vélos (rôle du squash 2025). Prévient la perte de CTL sans fatiguer les jambes.</div><div class="fchips"><span class="fchip">Ski erg</span><span class="fchip">Rameur</span><span class="fchip">Sled push</span><span class="fchip">70-75%</span></div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam 28</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 dehors ou HT</div><div class="smeta2">1h–1h15</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span> · 128–160W · Cadence ≥ 85 rpm.</div><div class="why"><strong>Cadence prioritaire :</strong> 85+ rpm est l'objectif. Baisser les watts si besoin — cadence &gt; watts.</div><div class="fchips"><span class="fchip">FC max 144</span><span class="fchip">128–160W</span><span class="fchip">≥ 85 rpm</span></div></div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S13 · 30 nov–6 déc</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 reprise</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC max 144</span></div><div class="why"><strong>Après décharge :</strong> les adaptations se consolident pendant le repos. Tu reprends plus fort.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace</div><div class="smeta2">50 min</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Crawl Z2</div><div class="smeta2">40 min · 1 200–1 500m</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S14 · 7–13 déc</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot intro</div><div class="smeta2">1h · 2×5min à ~195W</div><div class="sexp"><div class="why"><strong>Sweetspot (88–93% FTP) :</strong> meilleur ratio effort/bénéfice. Améliore le seuil sans la fatigue de vrais intervalles Z4.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> 4 rounds</div><div class="smeta2">50 min</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2</div><div class="smeta2">30–40 min</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S15 · 14–20 déc</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot 2×8min</div><div class="smeta2">1h15 · HT</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace 2–3 stations</div><div class="smeta2">50 min · Séance clé du mois</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pc">COURSE</span> Z2</div><div class="smeta2">30–40 min</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S16 · 21–27 déc <span class="bdg bdch">DÉCHARGE</span></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2 très léger</div><div class="smeta2">45 min</div><div class="sexp"><div class="why"><strong>Décharge :</strong> -40% volume. Les adaptations se consolident. Ne pas sauter même si on se sent bien.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pn">NATA</span> Légère</div><div class="smeta2">30 min</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pr">REPOS</span></div><div class="smeta2">—</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S17 · 28–31 déc</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 + Sweetspot</div><div class="smeta2">1h · 2×8min</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Standard</div><div class="smeta2">50 min</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Phase 4 -->
-    <div class="psec">
-      <div class="psh" onclick="toggleSec(this)">
-        <div class="dot" style="background:#065f46"></div>
-        <h2>Phase 4 — Transition Saison</h2>
-        <span class="dates">Janvier 2027</span><span class="chev">▾</span>
-      </div>
-      <div class="psb">
-        <div class="wblk">
-          <div class="wlbl">S18–20 · janv charge</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot 2×15min</div><div class="smeta2">1h · 88–93% FTP</div><div class="sexp"><div class="why"><strong>Pourquoi jan = sweetspot :</strong> la base Z2 de nov-déc permet d'encaisser le sweetspot sans excès de fatigue.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z2 récup</div><div class="smeta2">1h · Cadence 90 rpm</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill ph2">HYROX</span> Race-pace</div><div class="smeta2">45 min</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S21 · 26 janv <span class="bdg bdch">DÉCHARGE</span></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sem.</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z1/Z2 · Hyrox light</div><div class="smeta2">Volume -40%</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S22 · 2–8 fév</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot 3×12min</div><div class="smeta2">1h · Dernière avant test FTP</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Phase 5 -->
-    <div class="psec">
-      <div class="psh" onclick="toggleSec(this)">
-        <div class="dot" style="background:#92400e"></div>
-        <h2>Phase 5 — Pré-Saison</h2>
-        <span class="dates">Fév–Mars 2027</span><span class="chev">▾</span>
-      </div>
-      <div class="psb">
-        <div class="wblk">
-          <div class="wlbl">S23 · 9 fév — TEST FTP ⚡</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> TEST FTP</div><div class="smeta2">20min effort max · Technogym</div><div class="sexp"><div class="why"><strong>Protocole :</strong> 15min échauff Z2 → 20min all-out régulier → 10min retour. Ne pas partir trop fort les 5 premières minutes.</div></div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S24–25 · seuil Z4</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z4 Seuil 3×10min</div><div class="smeta2">1h · HT</div><div class="sexp"><div class="sdet"><span class="fc-tag">FC 164–179</span></div><div class="why"><strong>Z4 (seuil lactique) :</strong> repousse la zone rouge. Tu maintiens une puissance plus élevée plus longtemps en course.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Jeu</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sweetspot ou Z2</div><div class="smeta2">1h · Selon fatigue</div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Extérieur Z2/Z3</div><div class="smeta2">2h–2h30 · Dénivelé</div></div></div>
-        </div>
-        <div class="wblk">
-          <div class="wlbl">S28 · mars — Z4 + Relances</div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Lun</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Z4 + 4×30s Z5</div><div class="smeta2">1h15 · 260–280W relances</div><div class="sexp"><div class="why"><strong>Relances Z5 :</strong> simule les accélérations en course. Neuromusclement essentiel avant la saison.</div></div></div></div>
-          <div class="sr" onclick="xp(this)"><div class="sday">Sam</div><div class="sbody"><div class="stitle2"><span class="pill pv">VÉLO</span> Sortie longue</div><div class="smeta2">2h30–3h · Dehors</div></div></div>
-        </div>
-      </div>
-    </div>
-    <div style="height:16px"></div>
-  </div><!-- end plan-list -->
 
   <!-- CALENDAR VIEW (hidden by default) -->
   <div id="plan-cal" style="display:none"></div>
@@ -632,23 +496,66 @@ const W = [
 
 const todayStr = new Date().toISOString().slice(0,10);
 
+// ==================== SESSION MAP + DONE STATE ====================
+const sessionMap = {};
+W.forEach(w => w.s.forEach(s => { sessionMap[s.date+'|'+s.n] = s; }));
+
+function loadDone() {
+  const keys = JSON.parse(localStorage.getItem('sport_done_v1')||'[]');
+  keys.forEach(k => { if(sessionMap[k]) sessionMap[k].done = true; });
+}
+
+function saveDone() {
+  const keys = [];
+  W.forEach(w => w.s.forEach(s => { if(s.done) keys.push(s.date+'|'+s.n); }));
+  localStorage.setItem('sport_done_v1', JSON.stringify(keys));
+}
+
+function toggleDoneFromSheet() {
+  const sid = document.getElementById('sheet-inner').dataset.sid;
+  const s = sessionMap[sid];
+  if(!s) return;
+  s.done = !s.done;
+  saveDone();
+  closeSheet();
+  buildToday();
+  // Rebuild list if visible
+  const listEl = document.getElementById('plan-list');
+  delete listEl.dataset.built;
+  if(listEl.style.display !== 'none') renderList();
+  // Update calendar dot if built
+  const calEl = document.getElementById('plan-cal');
+  if(calEl.dataset.built) {
+    const dot = calEl.querySelector(`.sess-dot[data-sid="${sid.replace(/"/g,'&quot;')}"]`);
+    if(dot) dot.classList.toggle('done', s.done);
+  }
+}
+
 // ==================== SHEET ====================
 function openSheet(s) {
-  const col = typeCol[s.t]||'#888';
-  const em = typeEmoji[s.t]||'•';
-  const lbl = typeLabel[s.t]||s.t;
-  const pillCls = typePillCls[s.t]||'pr';
+  const liveS = sessionMap[s.date+'|'+s.n] || s;
+  const col = typeCol[liveS.t]||'#888';
+  const em = typeEmoji[liveS.t]||'•';
+  const lbl = typeLabel[liveS.t]||liveS.t;
+  const inner = document.getElementById('sheet-inner');
+  inner.dataset.sid = liveS.date+'|'+liveS.n;
   let html = `<div class="sheet-type-pill" style="background:rgba(0,0,0,.3);border:1px solid ${col}20;color:${col}"><span>${em}</span> ${lbl}</div>
-  <div class="sheet-title">${s.n}</div>
-  <div class="sheet-meta">${s.date.slice(8)+'/'+(s.date.slice(5,7))} · ${s.dur}</div>`;
-  if(s.result) html+=`<div class="sheet-result">✓ ${s.result}</div>`;
-  if(s.warn) html+=`<div class="sheet-warn">⚠ ${s.warn}</div>`;
-  if(s.det){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Séance</div><div class="sheet-det">${s.det}</div>`;
-    if(s.chips&&s.chips.length){html+=`<div class="sheet-chips">${s.chips.map(c=>`<span class="sheet-chip">${c}</span>`).join('')}</div>`;}
+  <div class="sheet-title">${liveS.n}</div>
+  <div class="sheet-meta">${liveS.date.slice(8)+'/'+(liveS.date.slice(5,7))} · ${liveS.dur}</div>`;
+  if(liveS.result) html+=`<div class="sheet-result">✓ ${liveS.result}</div>`;
+  if(liveS.warn) html+=`<div class="sheet-warn">⚠ ${liveS.warn}</div>`;
+  if(liveS.det){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Séance</div><div class="sheet-det">${liveS.det}</div>`;
+    if(liveS.chips&&liveS.chips.length){html+=`<div class="sheet-chips">${liveS.chips.map(c=>`<span class="sheet-chip">${c}</span>`).join('')}</div>`;}
     html+=`</div>`;}
-  if(s.why){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Pourquoi</div><div class="sheet-why">${s.why}</div></div>`;}
+  if(liveS.why){html+=`<div class="sheet-section"><div class="sheet-section-lbl">Pourquoi</div><div class="sheet-why">${liveS.why}</div></div>`;}
+  if(liveS.done){
+    html+=`<button class="sheet-done is-done" onclick="toggleDoneFromSheet()">✕ Annuler (marquer comme non fait)</button>`;
+  } else {
+    html+=`<button class="sheet-done" onclick="toggleDoneFromSheet()">✓ Marquer comme fait</button>`;
+  }
   html+=`<button class="sheet-close" onclick="closeSheet()">Fermer</button>`;
-  document.getElementById('sheet-inner').innerHTML=html;
+  inner.innerHTML=html;
+  inner.setAttribute('data-sid', liveS.date+'|'+liveS.n);
   document.getElementById('sheet').classList.add('open');
   document.body.style.overflow='hidden';
 }
@@ -689,6 +596,65 @@ function buildToday(){
   document.getElementById('days').innerHTML=strip;
 }
 
+// ==================== RENDER LIST ====================
+const phases = [
+  {name:'Phase 1 — Transition', color:'#7c3aed', dates:'oct ✅', wks:['S7','S8']},
+  {name:'Phase 2 — Base Hiver', color:'#1d4ed8', dates:'Nov–Déc 2026', wks:['S9','S10','S11','S12','S13','S14','S15','S16','S17']},
+  {name:'Phase 4 — Transition Saison', color:'#065f46', dates:'Janvier 2027', wks:['S18','S19','S20','S21','S22']},
+  {name:'Phase 5 — Pré-Saison', color:'#92400e', dates:'Fév–Mars 2027', wks:['S23','S24','S25','S27','S28','S30']}
+];
+const weekMap = {};
+W.forEach(w => { weekMap[w.l] = w; });
+const dayNames = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+function dayLabel(d){const dt=new Date(d+'T12:00:00');return dayNames[dt.getDay()]+' '+dt.getDate();}
+const monthAbbr = {oct:'oct',nov:'nov',dec:'déc',jan:'jan',feb:'fév',mar:'mar'};
+
+function renderList() {
+  const list = document.getElementById('plan-list');
+  if(list.dataset.built) return;
+  list.dataset.built='1';
+  let html='';
+  phases.forEach(phase => {
+    const weeks = phase.wks.map(l=>weekMap[l]).filter(Boolean);
+    const isCurrPhase = weeks.some(w=>w.current);
+    html+=`<div class="psec">
+      <div class="psh ${isCurrPhase?'open':''}" onclick="toggleSec(this)">
+        <div class="dot" style="background:${phase.color}"></div>
+        <h2>${phase.name}</h2>
+        <span class="dates">${phase.dates}</span><span class="chev">▾</span>
+      </div>
+      <div class="psb ${isCurrPhase?'open':''}">`;
+    weeks.forEach(week => {
+      const isCurr=!!week.current, isDisch=!!week.discharge, spec=week.special||'';
+      const allDone = week.s.every(s=>s.done);
+      const mAbbr = monthAbbr[week.m]||week.m;
+      let wlbl = `${week.l} · ${week.d} ${mAbbr}`;
+      if(allDone && !isCurr) wlbl += ' ✅';
+      html+=`<div class="wblk"><div class="wlbl ${isCurr?'cwk':''}">${wlbl}`;
+      if(isCurr) html+=` <span class="bdg bnow">CETTE SEMAINE</span>`;
+      else if(isDisch) html+=` <span class="bdg bdch">DÉCHARGE</span>`;
+      else if(spec) html+=` <span class="bdg" style="background:rgba(251,191,36,.2);color:var(--current)">${spec}</span>`;
+      html+=`</div>`;
+      week.s.forEach(sess => {
+        const isT=sess.date===todayStr, isDo=!!sess.done;
+        const sid=`${sess.date}|${sess.n}`;
+        html+=`<div class="sr ${isDo?'done':''} ${isT&&!isDo?'tsess':''}" data-sid="${sid}" onclick="openSheet(sessionMap[this.dataset.sid])">
+          <div class="sday ${isT&&!isDo?'td':''}">${dayLabel(sess.date)}</div>
+          <div class="sbody">
+            <div class="stitle2"><span class="pill ${typePillCls[sess.t]||'pr'}">${typeLabel[sess.t]||sess.t}</span> ${sess.n}</div>
+            <div class="smeta2">${sess.dur}</div>
+            ${sess.result?`<div class="sresult">✓ ${sess.result}`+`</div>`:''}
+          </div>
+        </div>`;
+      });
+      html+=`</div>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+='<div style="height:16px"></div>';
+  list.innerHTML=html;
+}
+
 // ==================== CALENDAR VIEW ====================
 function renderCalendar(){
   const cal = document.getElementById('plan-cal');
@@ -702,21 +668,21 @@ function renderCalendar(){
       html+=`<div class="cal-month">${monthLabels[curMonth]||curMonth}</div>`;
     }
     const isCurr=!!week.current;
-    const isDone=!!week.done;
+    const allDone=week.s.every(s=>s.done);
     const isDisch=!!week.discharge;
     const spec=week.special||'';
     html+=`<div class="cal-week${isCurr?' cwk':''}">
       <div class="cal-week-lbl"><div class="wid">${week.l}</div><div class="wdt">${week.d}</div></div>
       <div class="cal-sessions">`;
-    week.s.forEach((sess,i)=>{
+    week.s.forEach(sess=>{
       const isT=sess.date===todayStr;
       const isDo=!!sess.done;
-      const sessJson=JSON.stringify(sess).replace(/'/g,'&#39;').replace(/"/g,'&quot;');
-      html+=`<div class="sess-dot${isDo?' done':''}${isT?' istoday':''}" data-t="${sess.t}" title="${sess.n}" onclick='openSheet(${JSON.stringify(sess)})'>${typeEmoji[sess.t]||'•'}</div>`;
+      const sid=`${sess.date}|${sess.n}`;
+      html+=`<div class="sess-dot${isDo?' done':''}${isT?' istoday':''}" data-t="${sess.t}" data-sid="${sid}" title="${sess.n}" onclick="openSheet(sessionMap[this.dataset.sid])">${typeEmoji[sess.t]||'•'}</div>`;
     });
     html+='</div>';
     if(isCurr) html+=`<span class="cal-badge" style="background:var(--current);color:#000">●</span>`;
-    else if(isDone) html+=`<span class="cal-badge" style="background:rgba(34,197,94,.2);color:var(--done)">✓</span>`;
+    else if(allDone) html+=`<span class="cal-badge" style="background:rgba(34,197,94,.2);color:var(--done)">✓</span>`;
     else if(isDisch) html+=`<span class="cal-badge" style="background:#1d4ed8;color:#fff">-40%</span>`;
     else if(spec) html+=`<span class="cal-badge" style="background:rgba(251,191,36,.2);color:var(--current)">⚡</span>`;
     html+='</div>';
@@ -751,10 +717,13 @@ function setView(v,btn){
   btn.classList.add('active');
   document.getElementById('plan-list').style.display=v==='list'?'':'none';
   document.getElementById('plan-cal').style.display=v==='cal'?'':'none';
+  if(v==='list') renderList();
   if(v==='cal') renderCalendar();
 }
 
+loadDone();
 buildToday();
+renderList();
 </script>
 </body>
 </html>
