@@ -199,17 +199,17 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
 <div id="tab-today" class="tab active">
   <div class="ph">
     <h1>Plan Sport · Matthieu</h1>
-    <p>Phase 2 · Base Hiver · S12 · FTP 214W · FCmax 192</p>
+    <p>Phase 2 · Base Hiver · S13 · FTP 214W · FCmax 192</p>
   </div>
   <div class="hero" id="hero" onclick="openTodayDetail()"></div>
   <div class="wstrip">
-    <h3>Semaine 12 · 23–29 novembre</h3>
+    <h3>Semaine 13 · 30 nov–6 déc</h3>
     <div class="days" id="days"></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="v" style="color:var(--velo)">214W</div><div class="l">FTP actuel</div></div>
     <div class="kpi"><div class="v" style="color:var(--z4)">192</div><div class="l">FCmax bpm</div></div>
-    <div class="kpi"><div class="v" style="color:var(--current)">S12/30</div><div class="l">Semaine</div></div>
+    <div class="kpi"><div class="v" style="color:var(--current)">S13/30</div><div class="l">Semaine</div></div>
   </div>
   <div class="rbox">
     <h3>Règles non négociables</h3>
@@ -364,22 +364,22 @@ const W = [
     {date:'2026-11-22',t:'course',n:"30' continu 🎯",dur:'30 min · Dehors',done:true,result:"Objectif CDC 30' atteint !",
      det:"Course continue 30 min. Objectif CDC atteint !",why:null,chips:[]}
   ]},
-  {m:'nov',l:'S12',d:'23–29',current:true,s:[
+  {m:'nov',l:'S12',d:'23–29',s:[
     {date:'2026-11-23',t:'velo',n:'Playful Blocks',dur:'45 min · Technogym',done:true,result:'161W · 89 rpm · FC 141/179',
      det:'Programme Playful Blocks = blocs d\'intervals. Watts jusqu\'à 280W (Z6). FC max 179.',
      warn:'Programme intervals, pas Z2. FC max 179 atteinte. Choisir un programme Z2 fixe (ex: "Free Ride") la prochaine fois.',
      why:null,chips:['161W moy','89 rpm','280W peak']},
-    {date:'2026-11-25',t:'hyrox',n:'Format complet light',dur:'35–40 min · Salle',done:false,
+    {date:'2026-11-25',t:'hyrox',n:'Format complet light',dur:'35–40 min · Salle',done:true,result:'Sweetspot Blocks vélo à la place — 45min · 85.2 rpm · 509 kcal',
      det:'Ski erg · Rameur · Sled push · Burpees. Allure 70-75%. Pas de sled lourd.',
      why:'Maintient la CTL entre les vélos sans fatiguer les jambes. Rôle du squash 2025 : densité = ce qui fait monter la CTL, pas les sorties monstres.',
      chips:['Ski erg','Rameur','Sled push','Burpees','70-75% effort']},
-    {date:'2026-11-28',t:'velo',n:'Z2 dehors ou HT',dur:'1h–1h15',done:false,
+    {date:'2026-11-28',t:'velo',n:'Z2 dehors ou HT',dur:'1h–1h15',done:true,result:'HIIT à la place — 30 min · 356 kcal',
      det:'FC max 144 · 128–160W · Cadence ≥ 85 rpm.',
      why:'Z2 strict. Cadence prioritaire : tu étais à 71-77 rpm en course → recrutement fibres rapides trop tôt → fatigue prématurée sur longues montées. Baisser les watts si besoin — cadence > watts.',
      chips:['FC max 144','128–160W','≥ 85 rpm']}
   ]},
-  {m:'dec',l:'S13',d:'30/11–6',s:[
-    {date:'2026-11-30',t:'velo',n:'Z2 reprise',dur:'1h · HT',done:false,
+  {m:'dec',l:'S13',d:'30/11–6',current:true,s:[
+    {date:'2026-11-30',t:'velo',n:'Z2 reprise',dur:'50 min · HT',done:true,result:'131W · 88.6 rpm · FC 127/158',
      det:'FC max 144. Reprise après décharge.',
      why:'Les adaptations se consolident pendant le repos. Tu reprends plus fort qu\'avant la décharge.',chips:['FC max 144','128–160W']},
     {date:'2026-12-03',t:'hyrox',n:'Hyrox race-pace',dur:'50 min',done:false,
