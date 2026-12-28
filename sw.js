@@ -1,6 +1,6 @@
 // Service Worker — Plan Sport
 // Scope /plan-sport/ — prend priorité sur le SW racine (recettes)
-const CACHE = 'plan-sport-v1';
+const CACHE = 'plan-sport-v2';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
