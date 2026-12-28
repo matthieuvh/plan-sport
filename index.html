@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f0f0f">
+<link rel="manifest" href="manifest.json">
 <title>Plan Sport — Matthieu</title>
 <style>
 :root{
@@ -202,6 +203,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
     <p>Phase 2→4 · FTP 225W · FCmax 192</p>
   </div>
   <div class="hero" id="hero" onclick="openTodayDetail()"></div>
+  <div id="quick-actions" style="margin:-4px 16px 12px;display:flex;gap:8px;align-items:center"></div>
   <div class="wstrip">
     <h3>Semaine 13 · 30 nov–6 déc</h3>
     <div class="days" id="days"></div>
@@ -209,7 +211,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
   <div class="kpis">
     <div class="kpi"><div class="v" style="color:var(--velo)">225W</div><div class="l">FTP actuel</div></div>
     <div class="kpi"><div class="v" style="color:var(--z4)">192</div><div class="l">FCmax bpm</div></div>
-    <div class="kpi"><div class="v" style="color:var(--current)">S17/30</div><div class="l">Semaine</div></div>
+    <div class="kpi"><div class="v" style="color:var(--current)" id="kpi-week">—</div><div class="l">Semaine</div></div>
   </div>
   <div class="rbox">
     <h3>Règles non négociables</h3>
@@ -264,6 +266,17 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
       </table>
     </div>
   </div>
+  <div class="zsec">
+    <div class="ztitle">Historique FTP</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <tr><td style="padding:10px 14px;color:var(--muted)">17 oct 2026</td><td style="padding:10px 14px;color:var(--z2)">~183W</td><td style="padding:10px 14px;color:var(--muted);font-size:11px">Post-course BCF, fatigué</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px;color:var(--muted)">8 nov 2026</td><td style="padding:10px 14px;color:var(--z3)">212W</td><td style="padding:10px 14px;color:var(--muted);font-size:11px">Test officiel frais ✓</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px;color:var(--muted)">28 déc 2026</td><td style="padding:10px 14px;color:var(--current);font-weight:700">225W ★</td><td style="padding:10px 14px;color:var(--muted);font-size:11px">+6% en 7 sem · all-out validé</td></tr>
+        <tr style="border-top:1px solid var(--border);opacity:.5"><td style="padding:10px 14px;color:var(--muted)">Fév 2027</td><td style="padding:10px 14px;color:var(--muted)">?</td><td style="padding:10px 14px;color:var(--muted);font-size:11px">Vérif après sweetspot</td></tr>
+      </table>
+    </div>
+  </div>
   <div style="height:16px"></div>
 </div>
 
@@ -314,7 +327,7 @@ const typeCol = {velo:'var(--velo)',hyrox:'var(--hyrox)',nata:'var(--nata)',cour
 const typeEmoji = {velo:'🚴',hyrox:'🏋️',nata:'🏊',course:'🏃',repos:'😴'};
 const typeLabel = {velo:'VÉLO',hyrox:'HYROX',nata:'NATATION',course:'COURSE',repos:'REPOS'};
 const typePillCls = {velo:'pv',hyrox:'ph2',nata:'pn',course:'pc',repos:'pr'};
-const monthLabels = {oct:'Octobre 2026',nov:'Novembre 2026',dec:'Décembre 2026',jan:'Janvier 2027',feb:'Février 2027',mar:'Mars 2027'};
+const monthLabels = {oct:'Octobre 2026',nov:'Novembre 2026',dec:'Décembre 2026',jan:'Janvier 2027',feb:'Février 2027',mar:'Mars 2027',apr:'Avril 2027',may:'Mai 2027',jun:'Juin 2027'};
 
 const W = [
   {m:'oct',l:'S7',d:'18–24',done:true,s:[
@@ -502,6 +515,18 @@ const W = [
 
 const todayStr = new Date().toISOString().slice(0,10);
 
+// Auto-détecte la semaine courante depuis les dates — plus besoin de current:true
+function findCurrentWeek() {
+  const today = new Date();
+  for (const w of W) {
+    const max = new Date(Math.max(...w.s.map(s => new Date(s.date + 'T12:00:00'))));
+    max.setDate(max.getDate() + 1);
+    if (today <= max) return w;
+  }
+  return W[W.length - 1];
+}
+const currentWeek = findCurrentWeek();
+
 // ==================== SESSION MAP + DONE STATE ====================
 const sessionMap = {};
 W.forEach(w => w.s.forEach(s => { sessionMap[s.date+'|'+s.n] = s; }));
@@ -515,6 +540,23 @@ function saveDone() {
   const keys = [];
   W.forEach(w => w.s.forEach(s => { if(s.done) keys.push(s.date+'|'+s.n); }));
   localStorage.setItem('sport_done_v1', JSON.stringify(keys));
+}
+
+function quickMark(e) {
+  e.stopPropagation();
+  const s = todaySessions.find(x=>x.date===todayStr&&!x.done)||todaySessions.find(x=>!x.done);
+  if(!s) return;
+  s.done = true;
+  saveDone();
+  buildToday();
+  const listEl = document.getElementById('plan-list');
+  delete listEl.dataset.built;
+  if(listEl.style.display !== 'none') renderList();
+  const calEl = document.getElementById('plan-cal');
+  if(calEl.dataset.built) {
+    const dot = calEl.querySelector(`.sess-dot[data-sid="${(s.date+'|'+s.n).replace(/"/g,'&quot;')}"]`);
+    if(dot) dot.classList.add('done');
+  }
 }
 
 function toggleDoneFromSheet() {
@@ -573,7 +615,7 @@ function closeSheet(e){
 }
 
 // ==================== TODAY TAB ====================
-const todaySessions = W.find(w=>w.current)?.s||[];
+const todaySessions = currentWeek?.s || [];
 
 function openTodayDetail(){
   const s = todaySessions.find(s=>s.date===todayStr&&!s.done)||todaySessions.find(s=>!s.done)||todaySessions[todaySessions.length-1];
@@ -581,6 +623,10 @@ function openTodayDetail(){
 }
 
 function buildToday(){
+  // KPI semaine
+  const wIdx = W.indexOf(currentWeek) + 1;
+  document.getElementById('kpi-week').textContent = currentWeek.l + '/' + W.length;
+
   const s = todaySessions.find(x=>x.date===todayStr&&!x.done)||todaySessions.find(x=>!x.done)||todaySessions[todaySessions.length-1];
   const isToday = s&&s.date===todayStr;
   const isDone = !todaySessions.some(x=>!x.done);
@@ -593,6 +639,14 @@ function buildToday(){
   else if(s.why){html+=`<div class="why-box">${s.why.length>120?s.why.slice(0,120)+'…':s.why}</div>`;}
   html+=`<div class="hero-tap-hint">Appuyer pour le détail →</div>`;
   document.getElementById('hero').innerHTML=html;
+  // Quick actions
+  const done = todaySessions.filter(x=>x.done).length;
+  const total = todaySessions.length;
+  let qa = `<span style="font-size:12px;color:var(--muted)">${done}/${total} séances faites</span>`;
+  if(s && !s.done && (isToday || !todaySessions.find(x=>x.date===todayStr))) {
+    qa += `<button onclick="quickMark(event)" style="margin-left:auto;padding:7px 14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--done);border-radius:20px;font-size:13px;font-weight:600;cursor:pointer">✓ FAIT</button>`;
+  }
+  document.getElementById('quick-actions').innerHTML=qa;
   // Week strip
   let strip='';
   todaySessions.forEach(x=>{
@@ -606,7 +660,7 @@ function buildToday(){
 const phases = [
   {name:'Phase 1 — Transition', color:'#7c3aed', dates:'oct ✅', wks:['S7','S8']},
   {name:'Phase 2 — Base Hiver', color:'#1d4ed8', dates:'Nov–Déc 2026', wks:['S9','S10','S11','S12','S13','S14','S15','S16','S17']},
-  {name:'Phase 4 — Transition Saison', color:'#065f46', dates:'Janvier 2027', wks:['S18','S19','S20','S21','S22']},
+  {name:'Phase 4 — Transition Saison', color:'#065f46', dates:'Janvier 2027', wks:['S18','S19','S20','S21']},
   {name:'Phase 5 — Pré-Saison', color:'#92400e', dates:'Fév–Mars 2027', wks:['S23','S24','S25','S27','S28','S30']}
 ];
 const weekMap = {};
@@ -622,7 +676,7 @@ function renderList() {
   let html='';
   phases.forEach(phase => {
     const weeks = phase.wks.map(l=>weekMap[l]).filter(Boolean);
-    const isCurrPhase = weeks.some(w=>w.current);
+    const isCurrPhase = weeks.some(w => w === currentWeek);
     html+=`<div class="psec">
       <div class="psh ${isCurrPhase?'open':''}" onclick="toggleSec(this)">
         <div class="dot" style="background:${phase.color}"></div>
@@ -631,7 +685,7 @@ function renderList() {
       </div>
       <div class="psb ${isCurrPhase?'open':''}">`;
     weeks.forEach(week => {
-      const isCurr=!!week.current, isDisch=!!week.discharge, spec=week.special||'';
+      const isCurr=week===currentWeek, isDisch=!!week.discharge, spec=week.special||'';
       const allDone = week.s.every(s=>s.done);
       const mAbbr = monthAbbr[week.m]||week.m;
       let wlbl = `${week.l} · ${week.d} ${mAbbr}`;
@@ -673,7 +727,7 @@ function renderCalendar(){
       curMonth=week.m;
       html+=`<div class="cal-month">${monthLabels[curMonth]||curMonth}</div>`;
     }
-    const isCurr=!!week.current;
+    const isCurr=week===currentWeek;
     const allDone=week.s.every(s=>s.done);
     const isDisch=!!week.discharge;
     const spec=week.special||'';
