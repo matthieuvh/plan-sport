@@ -205,7 +205,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
   <div class="hero" id="hero" onclick="openTodayDetail()"></div>
   <div id="quick-actions" style="margin:-4px 16px 12px;display:flex;gap:8px;align-items:center"></div>
   <div class="wstrip">
-    <h3>Semaine 13 · 30 nov–6 déc</h3>
+    <h3 id="wstrip-title"></h3>
     <div class="days" id="days"></div>
   </div>
   <div class="kpis">
@@ -513,7 +513,9 @@ const W = [
   ]}
 ];
 
-const todayStr = new Date().toISOString().slice(0,10);
+// Date locale (pas UTC) pour éviter le décalage timezone
+const _n = new Date();
+const todayStr = `${_n.getFullYear()}-${String(_n.getMonth()+1).padStart(2,'0')}-${String(_n.getDate()).padStart(2,'0')}`;
 
 // Auto-détecte la semaine courante depuis les dates — plus besoin de current:true
 function findCurrentWeek() {
@@ -623,9 +625,10 @@ function openTodayDetail(){
 }
 
 function buildToday(){
-  // KPI semaine
-  const wIdx = W.indexOf(currentWeek) + 1;
+  // KPI + wstrip title
   document.getElementById('kpi-week').textContent = currentWeek.l + '/' + W.length;
+  const mA = {oct:'oct',nov:'nov',dec:'déc',jan:'jan',feb:'fév',mar:'mar',apr:'avr',may:'mai',jun:'jun'};
+  document.getElementById('wstrip-title').textContent = currentWeek.l + ' · ' + currentWeek.d + ' ' + (mA[currentWeek.m]||currentWeek.m);
 
   const s = todaySessions.find(x=>x.date===todayStr&&!x.done)||todaySessions.find(x=>!x.done)||todaySessions[todaySessions.length-1];
   const isToday = s&&s.date===todayStr;
