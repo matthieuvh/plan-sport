@@ -784,6 +784,10 @@ function setView(v,btn){
 loadDone();
 buildToday();
 renderList();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
