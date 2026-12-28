@@ -460,56 +460,67 @@ const W = [
     {date:'2027-01-23',t:'velo',n:'Z2 cadence',dur:'45 min · HT',done:false,
      det:'124–169W · Cadence 90 rpm strict.',why:null,chips:['124–169W','90 rpm']}
   ]},
-  {m:'jan',l:'S21',d:'26 jan',discharge:true,s:[
-    {date:'2027-01-26',t:'velo',n:'Z1/Z2 léger',dur:'45 min',done:false,
-     det:'<124W · Volume -40%.',why:'Décharge : consolidation des adaptations sweetspot de janvier.',chips:['FC max 130']},
-    {date:'2027-01-28',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite.',why:null,chips:[]},
-    {date:'2027-01-30',t:'velo',n:'Z2 léger',dur:'45 min',done:false,det:'FC max 140.',why:null,chips:[]}
+  {m:'jan',l:'S21',d:'26–31',special:'TEST FTP ⚡',s:[
+    {date:'2027-01-26',t:'velo',n:'TEST FTP ⚡ — dernier HT',dur:'20 min · Technogym',done:false,
+     det:'Protocole : 15\' échauff Z2 → 20\' all-out régulier → 10\' retour. Moyenne × 0.95 = nouveau FTP. Dernier test sur home trainer avant basculement outdoor.',
+     why:'Tester après 3 semaines de sweetspot = pic d\'adaptation. Basculement outdoor en fév → test HT plus pertinent maintenant qu\'en fév.',
+     chips:['15\' échauff','20\' all-out','× 0.95 = FTP']},
+    {date:'2027-01-28',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite — semaine post-test.',why:null,chips:[]},
+    {date:'2027-01-30',t:'velo',n:'Z2 léger — 1ère sortie dehors',dur:'1h · Dehors',done:false,
+     det:'FC max 140. Première sortie extérieure de la saison. Rythme libre, juste tourner les jambes.',
+     why:'Transition douce HT → dehors. Pas d\'objectif watts, juste reprendre les sensations sur route.',
+     chips:['FC max 140','dehors']}
   ]},
   {m:'feb',l:'S22',d:'2–8',s:[
-    {date:'2027-02-02',t:'velo',n:'Sweetspot 3×12min',dur:'1h · Dernière avant test',done:false,det:'FC max 172.',why:null,chips:['FC max 172']},
-    {date:'2027-02-05',t:'velo',n:'Z2',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
-    {date:'2027-02-07',t:'hyrox',n:'Hyrox',dur:'45 min',done:false,det:'Standard.',why:null,chips:[]}
+    {date:'2027-02-02',t:'velo',n:'Sweetspot dehors',dur:'1h15 · Dehors',done:false,
+     det:'10\' Z2 échauff → 2×15\' à FC 155–165 (côte régulière ou plat soutenu) → retour Z2.',
+     why:'FC remplace les watts dehors : 155-165 bpm ≈ sweetspot (88-94% FTP). Cherche 15-20\' de montée régulière ou un tronçon plat sans stop.',
+     chips:['FC 155–165','2×15min','dehors']},
+    {date:'2027-02-04',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]},
+    {date:'2027-02-06',t:'velo',n:'Z2 longue dehors',dur:'1h30 · Dehors',done:false,
+     det:'FC max 144. Cadence 82-88 rpm. Terrain varié OK.',why:null,chips:['FC max 144','82-88 rpm']}
   ]},
-  {m:'feb',l:'S23',d:'9–15',special:'TEST FTP ⚡',s:[
-    {date:'2027-02-09',t:'velo',n:'TEST FTP officiel',dur:'20min effort max',done:false,
-     det:'Moyenne × 0.95 = nouveau FTP. Recalibrer toutes les zones.',
-     why:'Protocole : 15min échauff Z2 → 20min all-out régulier → 10min retour. Ne pas partir trop fort les 5 premières minutes.',
-     chips:['15min échauff','20min all-out','×0.95 = FTP']},
-    {date:'2027-02-12',t:'velo',n:'Z2 récup post-test',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
-    {date:'2027-02-14',t:'velo',n:'Extérieur Z2',dur:'2h · Dehors',done:false,det:'FC max 144.',why:null,chips:['FC max 144']}
+  {m:'feb',l:'S23',d:'9–15',s:[
+    {date:'2027-02-09',t:'velo',n:'Seuil 3×10min dehors',dur:'1h30 · Dehors',done:false,
+     det:'10\' Z2 échauff → 3×10\' à FC 164–179 en côte ou plat → retour Z2. 4\' récup entre.',
+     why:'Z4 seuil lactique. Test FTP déplacé en jan (dernier HT). Continuer la progression avec intervalles seuil outdoor.',
+     chips:['FC 164–179','3×10min','4\' récup']},
+    {date:'2027-02-11',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace format compétition.',why:null,chips:[]},
+    {date:'2027-02-13',t:'velo',n:'Z2 longue dehors',dur:'2h · Dehors',done:false,det:'FC max 144. Première longue sortie.',why:null,chips:['FC max 144']}
   ]},
   {m:'feb',l:'S24',d:'16–22',s:[
-    {date:'2027-02-16',t:'velo',n:'Z4 Seuil 3×10min',dur:'1h · HT',done:false,
-     det:'FC 164–179 · 15min échauff / 3×10min Z4 / retour Z2.',
-     why:'Z4 (seuil lactique) : repousse la zone rouge. Tu maintiens une puissance plus élevée plus longtemps en course.',
-     chips:['FC 164–179','3×10min Z4','4min récup']},
-    {date:'2027-02-19',t:'velo',n:'Sweetspot ou Z2',dur:'1h · Selon fatigue',done:false,det:'Sweetspot si bon, Z2 si fatigué.',why:null,chips:[]},
-    {date:'2027-02-21',t:'velo',n:'Extérieur Z2/Z3',dur:'2h · Dénivelé',done:false,det:'Chercher du dénivelé.',why:null,chips:[]}
+    {date:'2027-02-16',t:'velo',n:'Seuil 3×10min dehors',dur:'1h30 · Dehors',done:false,
+     det:'10\' Z2 échauff → 3×10\' à FC 164–179 → retour Z2.',
+     why:'Z4 seuil lactique : repousse la zone rouge. Tu maintiens une puissance plus élevée plus longtemps en course.',
+     chips:['FC 164–179','3×10min','4\' récup']},
+    {date:'2027-02-18',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace format compétition.',why:null,chips:[]},
+    {date:'2027-02-20',t:'velo',n:'Z2 longue dehors',dur:'2h · Dénivelé',done:false,det:'FC max 144. Chercher du dénivelé.',why:null,chips:['FC max 144']}
   ]},
   {m:'mar',l:'S25',d:'23 fév–1',s:[
-    {date:'2027-02-23',t:'velo',n:'Z4 Seuil 3×10min',dur:'1h · HT',done:false,det:'FC 164–179.',why:null,chips:['FC 164–179']},
-    {date:'2027-02-26',t:'velo',n:'Sweetspot',dur:'1h',done:false,det:'Sweetspot.',why:null,chips:[]},
-    {date:'2027-02-28',t:'velo',n:'Extérieur',dur:'2h–2h30',done:false,det:'Z2/Z3 avec dénivelé.',why:null,chips:[]}
+    {date:'2027-02-23',t:'velo',n:'Seuil + relances dehors',dur:'1h30 · Dehors',done:false,
+     det:'10\' échauff → 2×10\' FC 164–179 + 4×30" sprints FC >179 → retour.',why:null,chips:['FC 164–179','4×30" relances']},
+    {date:'2027-02-25',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]},
+    {date:'2027-02-27',t:'velo',n:'Z2 longue dehors',dur:'2h–2h30 · Dénivelé',done:false,det:'FC max 144. Chercher du dénivelé.',why:null,chips:['FC max 144']}
   ]},
   {m:'mar',l:'S27',d:'9–15',discharge:true,s:[
-    {date:'2027-03-09',t:'velo',n:'Z2 léger',dur:'45 min · HT',done:false,
-     det:'Très léger.',why:'Décharge pré-saison : arriver frais aux premières courses.',chips:['FC max 144']},
-    {date:'2027-03-12',t:'velo',n:'Z2 léger',dur:'45 min · HT',done:false,det:'Léger.',why:null,chips:[]},
-    {date:'2027-03-14',t:'velo',n:'Extérieur Z2',dur:'1h30 · Dehors',done:false,det:'FC max 144 · Z2 strict.',why:null,chips:['FC max 144']}
+    {date:'2027-03-09',t:'velo',n:'Z2 léger dehors',dur:'1h · Dehors',done:false,
+     det:'FC max 140. Très léger.',why:'Décharge pré-saison : arriver frais aux premières courses.',chips:['FC max 140']},
+    {date:'2027-03-11',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite.',why:null,chips:[]},
+    {date:'2027-03-13',t:'velo',n:'Z2 léger dehors',dur:'1h30 · Dehors',done:false,det:'FC max 144 · Z2 strict.',why:null,chips:['FC max 144']}
   ]},
   {m:'mar',l:'S28',d:'16–22',s:[
-    {date:'2027-03-16',t:'velo',n:'Z4 + 4×30s Z5',dur:'1h15 · HT',done:false,
-     det:'FC 164–179 · Relances 260–280W.',
-     why:'Relances Z5 : simule les accélérations en course. Neuromusclement essentiel avant la saison.',
-     chips:['FC 164–179','Z4 seuil','4×30s à 270W']},
-    {date:'2027-03-19',t:'velo',n:'Seuil ou sweetspot',dur:'1h · HT',done:false,det:'Selon fatigue.',why:null,chips:[]},
-    {date:'2027-03-21',t:'velo',n:'Sortie longue',dur:'2h30–3h · Dénivelé',done:false,det:'Z2/Z3/Z4. 1ère vraie sortie longue.',why:null,chips:[]}
+    {date:'2027-03-16',t:'velo',n:'Z4 + 4×30s relances',dur:'1h30 · Dehors',done:false,
+     det:'10\' échauff → 2×10\' FC 164–179 + 4×30" FC >179 → retour.',
+     why:'Relances Z5 : simule les accélérations en course. Essentiel avant la saison.',
+     chips:['FC 164–179','4×30" relances']},
+    {date:'2027-03-18',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]},
+    {date:'2027-03-20',t:'velo',n:'Sortie longue dehors',dur:'2h30–3h · Dénivelé',done:false,det:'FC max 163. Z2/Z3. 1ère vraie longue sortie.',why:null,chips:['FC max 163']}
   ]},
   {m:'mar',l:'S30',d:'30–5 avr',s:[
-    {date:'2027-03-30',t:'velo',n:'Z4 + relances',dur:'1h15 · Dernière qualité',done:false,det:'Dernière séance qualité avant la saison.',why:null,chips:[]},
-    {date:'2027-04-02',t:'velo',n:'Seuil',dur:'1h · HT',done:false,det:'Seuil.',why:null,chips:[]},
-    {date:'2027-04-04',t:'velo',n:'Sortie référence',dur:'3h · Dehors',done:false,det:'Z2/Z3/Z4. Sortie de référence avant avril.',why:null,chips:[]}
+    {date:'2027-03-30',t:'velo',n:'Z4 + relances dehors',dur:'1h30 · Dernière qualité',done:false,
+     det:'10\' échauff → 2×10\' FC 164–179 + 4×30" relances → retour.',why:null,chips:['FC 164–179']},
+    {date:'2027-04-01',t:'hyrox',n:'Hyrox',dur:'45 min',done:false,det:'Standard.',why:null,chips:[]},
+    {date:'2027-04-03',t:'velo',n:'Sortie référence',dur:'3h · Dehors',done:false,det:'FC max 163. Z2/Z3/Z4. Sortie de référence avant avril.',why:null,chips:['FC max 163']}
   ]}
 ];
 
