@@ -199,7 +199,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
 <div id="tab-today" class="tab active">
   <div class="ph">
     <h1>Plan Sport · Matthieu</h1>
-    <p>Phase 2 · Base Hiver · S13 · FTP 214W · FCmax 192</p>
+    <p>Phase 2→4 · FTP 225W · FCmax 192</p>
   </div>
   <div class="hero" id="hero" onclick="openTodayDetail()"></div>
   <div class="wstrip">
@@ -207,16 +207,16 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
     <div class="days" id="days"></div>
   </div>
   <div class="kpis">
-    <div class="kpi"><div class="v" style="color:var(--velo)">214W</div><div class="l">FTP actuel</div></div>
+    <div class="kpi"><div class="v" style="color:var(--velo)">225W</div><div class="l">FTP actuel</div></div>
     <div class="kpi"><div class="v" style="color:var(--z4)">192</div><div class="l">FCmax bpm</div></div>
-    <div class="kpi"><div class="v" style="color:var(--current)">S13/30</div><div class="l">Semaine</div></div>
+    <div class="kpi"><div class="v" style="color:var(--current)">S17/30</div><div class="l">Semaine</div></div>
   </div>
   <div class="rbox">
     <h3>Règles non négociables</h3>
     <div class="ri"><span class="rn">1.</span>Semaine de décharge sacrée — même si on se sent bien</div>
     <div class="ri"><span class="rn">2.</span>Nuits courtes → baisser l'intensité d'un cran automatiquement</div>
     <div class="ri"><span class="rn">3.</span>Pas de grosses sorties vélo avant avril</div>
-    <div class="ri"><span class="rn">4.</span>Test FTP prévu fév 2027 — pas de Z4 avant ça</div>
+    <div class="ri"><span class="rn">4.</span>Vérif FTP prévue fév 2027 — Z4 intro à partir de fév</div>
     <div class="ri"><span class="rn">5.</span>Hyrox non négociable cet hiver</div>
   </div>
 </div>
@@ -241,26 +241,26 @@ nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-a
 
 <!-- ==================== ZONES ==================== -->
 <div id="tab-zones" class="tab">
-  <div class="ph"><h1>Zones</h1><p>FTP 214W · FCmax 192 bpm</p></div>
+  <div class="ph"><h1>Zones</h1><p>FTP 225W · FCmax 192 bpm</p></div>
   <div class="zsec">
     <div class="ztitle">Fréquence cardiaque</div>
     <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z1)"></div><div class="zname">Z1 — Récupération</div><div class="zrange" style="color:var(--z1)">&lt;125 bpm</div></div><div class="zrb"><div class="zfeel">😌 Très facile. Conversation sans effort. Presque trop léger.</div><div class="ztrain"><strong>Entraîne :</strong> circulation, élimination des déchets.<br><strong>Quand :</strong> J+1 après course, décharge, échauffement.</div></div></div>
-    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z2)"></div><div class="zname">Z2 — Endurance ★</div><div class="zrange" style="color:var(--z2)">125–144</div></div><div class="zrb"><div class="zfeel">💬 Confortable. Phrases complètes possibles. Respiration plus profonde mais rythmée. Tu transpires.</div><div class="ztrain"><strong>Entraîne :</strong> mitochondries, oxydation des graisses, économie cardiaque. 80% de tes séances ici.<br><strong>Piège :</strong> la plupart roulent trop fort et restent en Z3 sans le savoir. Si tu montes à 150+, tu es sorti de zone.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z2)">128–161W</div><div class="zl">Puissance</div></div><div class="zm"><div class="zv" style="color:var(--z2)">85–90</div><div class="zl">Cadence rpm</div></div><div class="zm"><div class="zv" style="color:var(--z2)">≤ 144</div><div class="zl">FC max</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z2)"></div><div class="zname">Z2 — Endurance ★</div><div class="zrange" style="color:var(--z2)">125–144</div></div><div class="zrb"><div class="zfeel">💬 Confortable. Phrases complètes possibles. Respiration plus profonde mais rythmée. Tu transpires.</div><div class="ztrain"><strong>Entraîne :</strong> mitochondries, oxydation des graisses, économie cardiaque. 80% de tes séances ici.<br><strong>Piège :</strong> la plupart roulent trop fort et restent en Z3 sans le savoir. Si tu montes à 150+, tu es sorti de zone.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z2)">124–169W</div><div class="zl">Puissance</div></div><div class="zm"><div class="zv" style="color:var(--z2)">88–92</div><div class="zl">Cadence rpm</div></div><div class="zm"><div class="zv" style="color:var(--z2)">≤ 144</div><div class="zl">FC max</div></div></div></div></div>
     <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z3)"></div><div class="zname">Z3 — Tempo</div><div class="zrange" style="color:var(--z3)">145–163</div></div><div class="zrb"><div class="zfeel">🫁 Effort soutenu. Courtes phrases. Allure longue distance.</div><div class="ztrain"><strong>Entraîne :</strong> seuil de lactate.<br><strong>En phase de base :</strong> à éviter sauf en courtes touches (terrain vallonné).</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z3)">163–186W</div><div class="zl">Puissance</div></div></div></div></div>
-    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z4)"></div><div class="zname">Z4 — Seuil</div><div class="zrange" style="color:var(--z4)">164–179</div></div><div class="zrb"><div class="zfeel">😤 Dur. Quelques mots seulement. Maintenable 20-40min. Effort CLM.</div><div class="ztrain"><strong>Entraîne :</strong> seuil lactique — repousse la zone rouge.<br><strong>⚠ Pas avant Phase 5.</strong> La base Z2 (nov-jan) est nécessaire.<br><strong>Sweetspot (88–93% FTP) :</strong> 188–199W. Intro en déc/jan.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z4)">188–203W</div><div class="zl">Z4</div></div><div class="zm"><div class="zv" style="color:var(--z4)">188–199W</div><div class="zl">Sweetspot</div></div></div></div></div>
-    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z5)"></div><div class="zname">Z5 — VO2max</div><div class="zrange" style="color:var(--z5)">&gt;179</div></div><div class="zrb"><div class="zfeel">🔥 Très dur. Impossible de parler. Max 5-8min.</div><div class="ztrain"><strong>Entraîne :</strong> consommation max d'oxygène, fibres rapides.<br><strong>Usage :</strong> Phase 5 uniquement — relances 30s (260–280W).</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z5)">&gt;205W</div><div class="zl">Watts</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z4)"></div><div class="zname">Z4 — Seuil</div><div class="zrange" style="color:var(--z4)">164–179</div></div><div class="zrb"><div class="zfeel">😤 Dur. Quelques mots seulement. Maintenable 20-40min. Effort CLM.</div><div class="ztrain"><strong>Entraîne :</strong> seuil lactique — repousse la zone rouge.<br><strong>⚠ Intro Phase 5 (fév 2027).</strong> La base sweetspot de jan est nécessaire d'abord.<br><strong>Sweetspot (88–94% FTP) :</strong> 198–212W. Actif depuis jan.</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z4)">203–236W</div><div class="zl">Z4</div></div><div class="zm"><div class="zv" style="color:var(--z4)">198–212W</div><div class="zl">Sweetspot</div></div></div></div></div>
+    <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:var(--z5)"></div><div class="zname">Z5 — VO2max</div><div class="zrange" style="color:var(--z5)">&gt;179</div></div><div class="zrb"><div class="zfeel">🔥 Très dur. Impossible de parler. Max 5-8min.</div><div class="ztrain"><strong>Entraîne :</strong> consommation max d'oxygène, fibres rapides.<br><strong>Usage :</strong> Phase 5 uniquement — relances 30s (270–295W).</div><div class="zmetrics"><div class="zm"><div class="zv" style="color:var(--z5)">&gt;236W</div><div class="zl">Watts</div></div></div></div></div>
     <div class="zrow" onclick="toggleZ(this)"><div class="zrh"><div class="zcol" style="background:#a78bfa"></div><div class="zname">Cadence 85–90 rpm</div><div class="zrange" style="color:#a78bfa">objectif hiver</div></div><div class="zrb"><div class="zfeel">🔄 Pédalage fluide. Si tu sens le genou "pousser", tu es trop en force.</div><div class="ztrain"><strong>Problème 2026 :</strong> 70-77 rpm en course → fibres rapides recrutées trop tôt → fatigue prématurée.<br><strong>Gain estimé :</strong> -15 à 20% de fatigue sur 3h de cols à 82-87 rpm.<br><strong>Règle :</strong> baisser les watts si besoin — cadence > watts.</div></div></div>
   </div>
   <div class="zsec">
-    <div class="ztitle">Watts de référence — FTP 214W</div>
+    <div class="ztitle">Watts de référence — FTP 225W (test 28/12/2026)</div>
     <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
       <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z1);font-weight:600">Z1 Récup</td><td style="padding:10px 14px;color:var(--muted)">&lt;128W</td><td style="padding:10px 14px;color:var(--muted)">&lt;60%</td></tr>
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z2);font-weight:600">Z2 Endurance</td><td style="padding:10px 14px">128–161W</td><td style="padding:10px 14px;color:var(--muted)">60–75%</td></tr>
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z3);font-weight:600">Z3 Tempo</td><td style="padding:10px 14px">163–186W</td><td style="padding:10px 14px;color:var(--muted)">76–87%</td></tr>
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:#fb923c;font-weight:600">Sweetspot</td><td style="padding:10px 14px">188–199W</td><td style="padding:10px 14px;color:var(--muted)">88–93%</td></tr>
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z4);font-weight:600">Z4 Seuil</td><td style="padding:10px 14px">188–203W</td><td style="padding:10px 14px;color:var(--muted)">88–95%</td></tr>
-        <tr><td style="padding:10px 14px;color:var(--z5);font-weight:600">Z5 VO2max</td><td style="padding:10px 14px">&gt;205W</td><td style="padding:10px 14px;color:var(--muted)">&gt;96%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z1);font-weight:600">Z1 Récup</td><td style="padding:10px 14px;color:var(--muted)">&lt;124W</td><td style="padding:10px 14px;color:var(--muted)">&lt;55%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z2);font-weight:600">Z2 Endurance</td><td style="padding:10px 14px">124–169W</td><td style="padding:10px 14px;color:var(--muted)">55–75%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z3);font-weight:600">Z3 Tempo</td><td style="padding:10px 14px">169–203W</td><td style="padding:10px 14px;color:var(--muted)">75–90%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:#fb923c;font-weight:600">Sweetspot ★</td><td style="padding:10px 14px">198–212W</td><td style="padding:10px 14px;color:var(--muted)">88–94%</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;color:var(--z4);font-weight:600">Z4 Seuil</td><td style="padding:10px 14px">203–236W</td><td style="padding:10px 14px;color:var(--muted)">90–105%</td></tr>
+        <tr><td style="padding:10px 14px;color:var(--z5);font-weight:600">Z5 VO2max</td><td style="padding:10px 14px">&gt;236W</td><td style="padding:10px 14px;color:var(--muted)">&gt;105%</td></tr>
       </table>
     </div>
   </div>
@@ -378,7 +378,7 @@ const W = [
      why:'Z2 strict. Cadence prioritaire : tu étais à 71-77 rpm en course → recrutement fibres rapides trop tôt → fatigue prématurée sur longues montées. Baisser les watts si besoin — cadence > watts.',
      chips:['FC max 144','128–160W','≥ 85 rpm']}
   ]},
-  {m:'dec',l:'S13',d:'30/11–6',current:true,s:[
+  {m:'dec',l:'S13',d:'30/11–6',s:[
     {date:'2026-11-30',t:'velo',n:'Z2 reprise',dur:'50 min · HT',done:true,result:'131W · 88.6 rpm · FC 127/158',
      det:'FC max 144. Reprise après décharge.',
      why:'Les adaptations se consolident pendant le repos. Tu reprends plus fort qu\'avant la décharge.',chips:['FC max 144','128–160W']},
@@ -415,37 +415,43 @@ const W = [
     {date:'2026-12-26',t:'repos',n:'Repos complet',dur:'—',done:false,
      det:'Repos total.',why:null,chips:[]}
   ]},
-  {m:'dec',l:'S17',d:'28–31',s:[
-    {date:'2026-12-28',t:'velo',n:'Z2 + Sweetspot',dur:'1h · 2×8min',done:false,
-     det:'FC max 172.',why:null,chips:['FC max 172']},
+  {m:'dec',l:'S17',d:'28–31',current:true,s:[
+    {date:'2026-12-28',t:'velo',n:'TEST FTP ⚡',dur:'20 min · Technogym',done:true,result:'237W moy → FTP officiel 225W',
+     det:'Test FTP officiel. Moy 237W × 0.95 = 225W. FC moy 167 / max 191. Effort all-out validé (85% du temps en zone rouge). Technogym a affiché 191W (bug algorithme ×0.80 au lieu de ×0.95).',
+     why:'Le ×0.95 est le buffer intégré du protocole 20min : il représente ce que tu peux tenir sur 60min. Pas de discount supplémentaire — 225W est ton FTP réel. Progression depuis nov : 212W → 225W (+6% en 7 semaines de sweetspot).',
+     chips:['237W moy','FTP = 225W','FC 167/191']},
     {date:'2026-12-31',t:'hyrox',n:'Hyrox standard',dur:'50 min',done:false,
-     det:'Standard.',why:null,chips:[]}
+     det:'Dernière séance de 2026. Standard.',why:null,chips:[]}
   ]},
   {m:'jan',l:'S18',d:'5–11',s:[
     {date:'2027-01-05',t:'velo',n:'Sweetspot 2×15min',dur:'1h · HT',done:false,
-     det:'FC max 172 · 88–93% FTP (~188–199W).',
-     why:'La base Z2 de nov-déc permet d\'encaisser le sweetspot sans excès de fatigue. Transition progressive vers les intensités de pré-saison.',
-     chips:['FC max 172','2×15min à 192W']},
-    {date:'2027-01-08',t:'velo',n:'Z2 récup cadence',dur:'1h · HT',done:false,
-     det:'FC max 144 · Cadence 90 rpm.',why:null,chips:['FC max 144','90 rpm']},
-    {date:'2027-01-10',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,
-     det:'Race-pace progressif.',why:null,chips:[]}
+     det:'10\' échauff → 2×15\' à 198–212W (88–94% FTP) → 5\' retour. Récup 5\' entre blocs.',
+     why:'La base Z2 de nov-déc permet d\'encaisser le sweetspot. Meilleur ratio effort/bénéfice pour progresser vers le seuil sans fatigue excessive.',
+     chips:['198–212W','2×15min','récup 5\'']},
+    {date:'2027-01-07',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,
+     det:'Race-pace. Ski erg + row + sled à allure compétition.',why:null,chips:[]},
+    {date:'2027-01-09',t:'velo',n:'Z2 cadence',dur:'45 min · HT',done:false,
+     det:'124–169W · Cadence 90 rpm strict. Priorité cadence sur watts.',why:null,chips:['124–169W','90 rpm']}
   ]},
   {m:'jan',l:'S19',d:'12–18',s:[
-    {date:'2027-01-12',t:'velo',n:'Sweetspot 2×15min',dur:'1h · HT',done:false,det:'FC max 172.',why:null,chips:['FC max 172']},
-    {date:'2027-01-15',t:'velo',n:'Z2 récup',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
-    {date:'2027-01-17',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]}
+    {date:'2027-01-12',t:'velo',n:'Sweetspot 2×15min',dur:'1h · HT',done:false,
+     det:'10\' échauff → 2×15\' à 198–212W → 5\' retour.',why:null,chips:['198–212W','2×15min']},
+    {date:'2027-01-14',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]},
+    {date:'2027-01-16',t:'velo',n:'Z2 cadence',dur:'45 min · HT',done:false,
+     det:'124–169W · Cadence 90 rpm strict.',why:null,chips:['124–169W','90 rpm']}
   ]},
   {m:'jan',l:'S20',d:'19–25',s:[
-    {date:'2027-01-19',t:'velo',n:'Sweetspot 3×12min',dur:'1h15 · HT',done:false,det:'FC max 172 · 3×12min.',why:null,chips:['FC max 172','3×12min à 192W']},
-    {date:'2027-01-22',t:'velo',n:'Z2 récup',dur:'1h · HT',done:false,det:'FC max 144.',why:null,chips:[]},
-    {date:'2027-01-24',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]}
+    {date:'2027-01-19',t:'velo',n:'Sweetspot 2×20min',dur:'1h15 · HT',done:false,
+     det:'10\' échauff → 2×20\' à 198–212W → 5\' retour. Récup 5\' entre blocs.',why:null,chips:['198–212W','2×20min']},
+    {date:'2027-01-21',t:'hyrox',n:'Hyrox race-pace',dur:'45 min',done:false,det:'Race-pace.',why:null,chips:[]},
+    {date:'2027-01-23',t:'velo',n:'Z2 cadence',dur:'45 min · HT',done:false,
+     det:'124–169W · Cadence 90 rpm strict.',why:null,chips:['124–169W','90 rpm']}
   ]},
   {m:'jan',l:'S21',d:'26 jan',discharge:true,s:[
     {date:'2027-01-26',t:'velo',n:'Z1/Z2 léger',dur:'45 min',done:false,
-     det:'Volume -40%.',why:'Décharge : consolidation des adaptations de la phase.',chips:['FC max 130']},
-    {date:'2027-01-29',t:'velo',n:'Z2 léger',dur:'45 min',done:false,det:'FC max 144.',why:null,chips:[]},
-    {date:'2027-01-31',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite.',why:null,chips:[]}
+     det:'<124W · Volume -40%.',why:'Décharge : consolidation des adaptations sweetspot de janvier.',chips:['FC max 130']},
+    {date:'2027-01-28',t:'hyrox',n:'Hyrox light',dur:'30 min',done:false,det:'Intensité réduite.',why:null,chips:[]},
+    {date:'2027-01-30',t:'velo',n:'Z2 léger',dur:'45 min',done:false,det:'FC max 140.',why:null,chips:[]}
   ]},
   {m:'feb',l:'S22',d:'2–8',s:[
     {date:'2027-02-02',t:'velo',n:'Sweetspot 3×12min',dur:'1h · Dernière avant test',done:false,det:'FC max 172.',why:null,chips:['FC max 172']},
